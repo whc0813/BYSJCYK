@@ -1,0 +1,1435 @@
+<div id="briefBox">
+    <div>
+        <div class="toolbar">
+            <div id="countPageDiv" class="result-con-r">
+                <span class="pagerTitleCell">
+                    <span>共找到</span>
+                    <em>54,237</em>
+                    <span>条结果</span>
+                </span>
+                <span class="countPageMark" data-pagenum="300">1/300</span>
+                <span class="topTurnSpan">
+                    <a id="Page_next_top" title="键盘的“← →”可以实现快速翻页" data-curpage="2">&gt;&gt;</a>
+                </span>
+            </div>
+            <!--法律法规的条目用classid判断是否要隐藏(初始化隐藏)，后面的js还会处理法律条目的隐藏，避免使用classid这个值造成的影响-->
+            <div class="toolbar-col">
+                <div class="checkcount">
+                    <label class="checkAll">
+                        <input type="checkbox" name="selectCheckbox" id="selectCheckAll1" onclick="$(this).filenameClick()">全选</input>
+                    </label>
+                    <span>已选</span>
+                    <em title="点击查看所选文献" id="selectCount" name="selectCount">0</em>
+                    <a href="javascript:$(this).filenameClear();">清除</a>
+                </div>
+                <ul class="dropdown-analysis-btns" id="batchOpsBox">
+                    <li class="bulkdownload export">
+                        <a href="javascript:void(0)">批量操作</a>
+                        <i class="icon-d"></i>
+                        <ul>
+                            <li id="bulkoperate_ai">
+                                <a href="javascript:void(0)">下载到CNKI AI</a>
+                            </li>
+                            <li id="bulkoperate_estydy">
+                                <a href="javascript:void(0)">下载到研学</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0)">导出与分析</a>
+                        <i class="icon-d"></i>
+                        <ul>
+                            <li class="export">
+                                <a href="javascript:void(0)">导出文献</a>
+                                <i class="icon-r"></i>
+                                <ul class="secondUl">
+                                    <li>
+                                        <a href="javascript:void(0)" exporttype="GBTREFER">GB/T 7714-2015 格式引文</a>
+                                    </li>
+                                    <li>
+                                        <a href="javascript:void(0)" exporttype="elearning">知网研学（原E-Study）</a>
+                                    </li>
+                                    <li>
+                                        <a href="javascript:void(0)" exporttype="REFER">CAJ-CD 格式引文</a>
+                                    </li>
+                                    <li>
+                                        <a href="javascript:void(0)" exporttype="MLA">MLA格式引文</a>
+                                    </li>
+                                    <li>
+                                        <a href="javascript:void(0)" exporttype="APA">APA格式引文</a>
+                                    </li>
+                                    <li>
+                                        <a href="javascript:void(0)" exporttype="NEW">查新（引文格式）</a>
+                                    </li>
+                                    <li>
+                                        <a href="javascript:void(0)" exporttype="newdefine">查新（自定义引文格式）</a>
+                                    </li>
+                                    <li>
+                                        <a href="javascript:void(0)" exporttype="Refworks">Refworks</a>
+                                    </li>
+                                    <li>
+                                        <a href="javascript:void(0)" exporttype="EndNote">EndNote</a>
+                                    </li>
+                                    <li>
+                                        <a href="javascript:void(0)" exporttype="NoteExpress">NoteExpress</a>
+                                    </li>
+                                    <li>
+                                        <a href="javascript:void(0)" exporttype="NodeFirst">NoteFirst</a>
+                                    </li>
+                                    <li>
+                                        <a href="javascript:void(0)" exporttype="BibTex">BibTex</a>
+                                    </li>
+                                    <li>
+                                        <a href="javascript:void(0)" exporttype="selfDefine">自定义</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li id="analysisLi">
+                                <a href="javascript:void(0)">可视化分析</a>
+                                <i class="icon-r"></i>
+                                <ul class="secondUl">
+                                    <li id="anisys_select">
+                                        <a href="javascript:void(0)">
+                                            已选结果分析
+                                    (<span>0</span>
+                                            )
+                                        </a>
+                                    </li>
+                                    <li id="anisys_all">
+                                        <a href="javascript:void(0)">全部检索结果分析</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li id="aiExport">
+                                <a href="javascript:void(0)">AI文献综述</a>
+                            </li>
+                            <!--                        <li id="chaXin">-->
+                            <!--                            <a href="https://chaxin.cnki.net/" th:text="#{M_Export_科技查新}" target="_blank"></a>-->
+                            <!--                        </li>-->
+                        </ul>
+                    </li>
+                </ul>
+                <ul class="change-list" id="DivDisplayMode">
+                    <li title="详情" data-obj="result-piclist" data-mode="custommode">
+                        <i class="icon-detail"></i>
+                    </li>
+                    <li title="列表" data-obj="result-table-list" data-mode="listmode" class="active">
+                        <i class="icon-table"></i>
+                    </li>
+                </ul>
+                <div class="statistic">
+                    <div id="id_grid_display_num" class="page-show-count">
+                        <span>显示</span>
+                        <div class="sort" id="perPageDiv">
+                            <div class="sort-default">
+                                <span>20</span>
+                                <i class="icon icon-sort"></i>
+                            </div>
+                            <ul class="sort-list" style="display: none;">
+                                <li data-val="10">
+                                    <a href="javascript:void(0);">10</a>
+                                </li>
+                                <li data-val="20" class="cur">
+                                    <a href="javascript:void(0);">20</a>
+                                </li>
+                                <li data-val="50">
+                                    <a href="javascript:void(0);">50</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-group" id="sortList">
+                    <span>排序：</span>
+                    <ul class=" DESC  order" id="orderList">
+                        <li id="FFD" value="FFD" title="只在800万条记录以内有效" data-sort="FFD" data-onlydesc="DESC" data-defaults="false">相关度</li>
+                        <li class="DESC cur" id="PT" value="PT" title="只在800万条记录以内有效" data-sort="PT" data-onlydesc="BOTH" data-defaults="true">发表时间</li>
+                        <li id="CF" value="CF" title="只在800万条记录以内有效" data-sort="CF" data-onlydesc="BOTH" data-defaults="false">被引</li>
+                        <li id="DFR" value="DFR" title="只在800万条记录以内有效" data-sort="DFR" data-onlydesc="BOTH" data-defaults="false">下载</li>
+                        <li id="ZH" value="ZH" title="只在800万条记录以内有效" data-sort="ZH" data-onlydesc="DESC" data-defaults="false">综合</li>
+                    </ul>
+                </div>
+            </div>
+            <input type="hidden" id="RecSysAPI" value="https://recsys.cnki.net/RCDService"/>
+            <input type="hidden" value="https://login.cnki.net" id="hidLoginUrl">
+            <input type="hidden" value="https://ai.cnki.net/sumup/cnki-ai-api/aiplus/v1/summary/cross.html" id="hidAiExportUrl">
+            <div id="modalBoxAiExport1" style="display:none;">
+                <div class="layer-mask"></div>
+                <div class="layerwxzs" id="layer-wxzs">
+                    <div class="layer-title-wrap">
+                        <div class="layer-title"></div>
+                        <span class="icon icon-close">×</span>
+                    </div>
+                    <div class="layer-wrap">
+                        <div class="label-wrap">
+                            <div class="label-item">更专业</div>
+                            <div class="label-item">更全面</div>
+                            <div class="label-item">更深入</div>
+                            <div class="label-item">更系统</div>
+                        </div>
+                        <div class="prompt-wrap">
+                            <span class="prompt-icon"></span>
+                            <p class="text">AI文献综述是专为文献调研场景设计的AI增值服务，请登录个人账号使用。</p>
+                        </div>
+                        <div class="content-text">AI 文献综述可根据您选择的文献，一键生成内容丰富、层次清晰、分析深入的高质量文献综述，助力您高效挖掘研究价值，深度洞察学术前沿。</div>
+                    </div>
+                    <div class="btn-wrap">
+                        <!-- 按钮共四种提示，注意区分 -->
+                        <span class="wxzs-btn">登录个人账号使用</span>
+                    </div>
+                </div>
+            </div>
+            <div id="modalBoxAiExport2" style="display:none;">
+                <div class="layer-mask"></div>
+                <div class="layerwxzs" id="layer-wxzs">
+                    <div class="layer-title-wrap">
+                        <div class="layer-title"></div>
+                        <span class="icon icon-close">×</span>
+                    </div>
+                    <div class="layer-wrap">
+                        <div class="label-wrap">
+                            <div class="label-item">更专业</div>
+                            <div class="label-item">更全面</div>
+                            <div class="label-item">更深入</div>
+                            <div class="label-item">更系统</div>
+                        </div>
+                        <div class="prompt-wrap">
+                            <span class="prompt-icon"></span>
+                            <p class="text">AI文献综述是专为文献调研场景设计的AI增值服务，按次计费。</p>
+                        </div>
+                        <div class="content-text">AI 文献综述可根据您选择的文献，一键生成内容丰富、层次清晰、分析深入的高质量文献综述，助力您高效挖掘研究价值，深度洞察学术前沿。</div>
+                    </div>
+                    <div class="btn-wrap">
+                        <!-- 按钮共四种提示，注意区分 -->
+                        <span class="wxzs-btn">开始生成综述</span>
+                    </div>
+                </div>
+            </div>
+            <div id="modalBoxAiExport3" style="display:none;">
+                <div class="layer-mask"></div>
+                <div class="layerwxzs" id="layer-wxzs">
+                    <div class="layer-title-wrap">
+                        <div class="layer-title"></div>
+                        <span class="icon icon-close">×</span>
+                    </div>
+                    <div class="layer-wrap">
+                        <div class="label-wrap">
+                            <div class="label-item">更专业</div>
+                            <div class="label-item">更全面</div>
+                            <div class="label-item">更深入</div>
+                            <div class="label-item">更系统</div>
+                        </div>
+                        <div class="content-text">AI 文献综述可根据您选择的文献，一键生成内容丰富、层次清晰、分析深入的高质量文献综述，助力您高效挖掘研究价值，深度洞察学术前沿。</div>
+                    </div>
+                    <div class="btn-wrap">
+                        <!-- 按钮共四种提示，注意区分 -->
+                        <span class="wxzs-btn">开始生成综述</span>
+                    </div>
+                </div>
+            </div>
+            <div id="modalBoxAiExport4" style="display:none;">
+                <div class="layer-mask"></div>
+                <div class="layerwxzs" id="layer-wxzs">
+                    <div class="layer-title-wrap">
+                        <div class="layer-title"></div>
+                        <span class="icon icon-close">×</span>
+                    </div>
+                    <div class="layer-wrap">
+                        <div class="label-wrap">
+                            <div class="label-item">更专业</div>
+                            <div class="label-item">更全面</div>
+                            <div class="label-item">更深入</div>
+                            <div class="label-item">更系统</div>
+                        </div>
+                        <div class="prompt-wrap">
+                            <span class="prompt-icon"></span>
+                            <p class="text">
+                                <span id="layer-select">您选择的3篇文献为专利、年鉴与标准，</span>
+                                这些内容暂不支持生成综述，系统将自动过滤。
+                            </p>
+                        </div>
+                        <div class="content-prompt">可选文献类型：期刊文献（中文、外文）、博士论文、硕士论文、会议论文（国际、国内）、重要报纸。</div>
+                        <div class="filter-wx">
+                            <p class="title">过滤文献：</p>
+                            <div class="content" id="layer-prompt">
+                                <p class="filter-item">[图书] AI 提示工程实战</p>
+                                <p class="filter-item">[标准] AI 提示工程实战战战战战战战战战战战战战战战战战战战</p>
+                                <p class="filter-item">[标准] AI 提示工程实战战战战战战战战战战战战战战战战战战战</p>
+                                <p class="filter-item">[标准] AI 提示工程实战战战战战战战战战战战战战战战战战战战战战战战战战战战战战战战战战战战战战战战战战战战战战战战战战战战战战战战</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="btn-wrap">
+                        <!-- 按钮共四种提示，注意区分 -->
+                        <span class="wxzs-btn">继续生成文献综述</span>
+                    </div>
+                </div>
+            </div>
+            <div id="modalBoxAiExport5" style="display:none;">
+                <div class="layer-mask"></div>
+                <div class="layerwxzs" id="layer-wxzs">
+                    <div class="layer-title-wrap">
+                        <div class="layer-title"></div>
+                        <span class="icon icon-close">×</span>
+                    </div>
+                    <div class="layer-wrap">
+                        <div class="label-wrap">
+                            <div class="label-item">更专业</div>
+                            <div class="label-item">更全面</div>
+                            <div class="label-item">更深入</div>
+                            <div class="label-item">更系统</div>
+                        </div>
+                        <div class="prompt-wrap">
+                            <span class="prompt-icon"></span>
+                            <p class="text">
+                                <span id="layer-allselect">生成综述最多支持50篇文献(博硕士论文1篇按2篇计)，您已选50篇，请删减。</span>
+                            </p>
+                        </div>
+                        <div class="description-text">
+                            <p class="title">选文说明：</p>
+                            <div class="content">
+                                <p class="desc-item">
+                                    <span class="num">1.</span>
+                                    可选文献篇数：最多50篇文献（其中博硕士学位论文选1篇按2篇计数）；
+                                </p>
+                                <p class="desc-item">
+                                    <span class="num">2.</span>
+                                    可选文献类型：期刊论文（中文、外文）、博士论文、硕士论文、会议论文（国内、国外）、重要报纸；
+                                </p>
+                                <p class="desc-item">
+                                    <span class="num">3.</span>
+                                    综述生成说明：系统将基于中文文献的全文、外文期刊的摘要信息生成文献综述。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="btn-wrap">
+                        <!-- 按钮共四种提示，注意区分 -->
+                        <span class="wxzs-btn">我知道了</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div>
+        <!DOCTYPE html>
+        <html lang="en">
+            <div method="post" name="gridTableForm">
+                <div id="gridTable" class="search-result">
+                    <div>
+                        <!--从配置获取的模板内容-->
+                        <div>
+                            <div>
+                                <table class="result-table-list">
+                                    <thead>
+                                        <tr>
+                                            <th></th>
+                                            <th>题名</th>
+                                            <th>作者</th>
+                                            <th>来源</th>
+                                            <th>发表时间</th>
+                                            <th>数据库</th>
+                                            <th>被引</th>
+                                            <th>下载</th>
+                                            <th>操作</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="seq">
+                                                <input class="cbItem" type="checkbox" data-cur="1" name="CookieName" value="Pe2nFq1PBOM11SpCErZ-LwM1UHjV0uMR_icN4IXwgichMhCjcDjVGFuDlqU6PwTIowlw-VNbSDjoen33UgKqlonDa1x0Roidi_RcpyaNH-4!" onclick="$(this).filenameClick()">1</input>
+                                            </td>
+                                            <td class="name">
+                                                <a class="fz14" target='_blank' href="https://kns.cnki.net/kcms2/article/abstract?v=_JlElU3EDUrSK7aXpU2h-XLUHLwiCUUk3DgBYGmJnR890wwdQBQI7NG57-1QivEiT7jbdXQlZfU517lInCSBXauSsuT9vUs4xKjGiYM0kOCI40w4X374rdf82QKkJn4CnbCctE_t6PQhewUiReomE7x1poZcaPy601KoCT2VpLBedsde92g5Zg==&amp;uniplatform=NZKPT&amp;language=CHS">Object-oriented Software Construction Based on the Integration of OBE and BOPPPS Models</a>
+                                                <i class="freeIdent is-hide" title="Free" style="display: none;">免费</i>
+                                                <!--                <p class="name-mt" th:if="${!#strings.isEmpty(article.getMetadata().get('MTTI'))}" th:utext="#{Translate}+${article.getMetadata().get('MTTI')}"> </p>-->
+                                            </td>
+                                            <td class='author'>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUrEM2CswkVSjq1Aka9mU1pjEuIIn-xo9pTjbsdPQ1-otCja0wLRkSDn9FJvq7972Xnzil1ymM0wqusvloE3QX_qRf2oqZyMBwE=&amp;uniplatform=NZKPT&amp;language=CHS">Jianghong Ma</a>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUrEM2CswkVSjq1Aka9mU1pjEuIIn-xo9pRd6O8QkqQUQIdX22ZXDMOQntfI76fDraV2LZXyHb_kVdF7rHG7vMWb7KumoF_Uia4=&amp;uniplatform=NZKPT&amp;language=CHS">Cuiyun Gao</a>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUrEM2CswkVSjq1Aka9mU1pjp3M6x5Og89CUPZz_ZekxHQlNJL4WioSqQeRwqwp9I7jjnVZkpOh2ZjVT3XKL6QVnXQhd084d6aQ=&amp;uniplatform=NZKPT&amp;language=CHS">Min Fang</a>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUrEM2CswkVSjq1Aka9mU1pjEuIIn-xo9pSyBu-or9TEhpuKqm0D5ZVWmxBeJhWKHzc_7MwcCtLWAPuKl2qoiiPGLv-uZZMG47c=&amp;uniplatform=NZKPT&amp;language=CHS">Jianlong Wu</a>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUrEM2CswkVSjq1Aka9mU1pjW3uNrPanjtpEJEbRTsNFFAu3tmU1uTxyC0lfe-lmb4jMEQ51neGrTa2IC9p9_TGtsrZ-u0LO-MY=&amp;uniplatform=NZKPT&amp;language=CHS">Miao Zhang</a>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUrEM2CswkVSjq1Aka9mU1pjp3M6x5Og89D2PCD17r_R1zHR_Whhwj8imIGcpGjgN3-ldhqiQqtyZEdM--GF6s3iWBd4oEq1Lmo=&amp;uniplatform=NZKPT&amp;language=CHS">Zhiting Zhao</a>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUrEM2CswkVSjq1Aka9mU1pjp3M6x5Og89AC63FHyuC8leS2zH2FQZf6tF7_0Lt99KsliQLt8_noqmx1K9FUpG3kAzarXlAXulA=&amp;uniplatform=NZKPT&amp;language=CHS">Haijun Zhang</a>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUrEM2CswkVSjq1Aka9mU1pjEI4RESHxtiKLDzm0ZGRkNuKfqZk6iwp3KovJ0ihlaesDNTvmqW5j3fEvC6U2p0OVj7WJGcWZvQ4=&amp;uniplatform=NZKPT&amp;language=CHS">Yunming Ye</a>
+                                            </td>
+                                            <td class="source">
+                                                <!-- 会议 表名是 IPFDTEMP 或者 IPFDPREP 的跳转knavi不加链接 -->
+                                                <p>
+                                                    <a target="_blank" href="https://navi.cnki.net/knavi/detail?p=LajMYrylUhDJWNp_XzTDM2vxblR7fzXvX9CLWP_DJNry5ODdBaMcGHgVSZLsCzbkt7QMLUdTZUVGlcyOHKimqDyXzJVmB9UrPz20EzgTHEE=&amp;uniplatform=NZKPT">计算机教育</a>
+                                                </p>
+                                            </td>
+                                            <td class="date">2026-03-09</td>
+                                            <td class="data">
+                                                <span>期刊</span>
+                                            </td>
+                                            <td class="quote"></td>
+                                            <td class="download">
+                                                <div>
+                                                    <a class="downloadCnt" href='javascript:void(0);'>39</a>
+                                                </div>
+                                            </td>
+                                            <td class="operat">
+                                                <a href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvjMKNSQwBIl4wRdJzL0QEWzXcAnP8r1CXQr3sOk9lHqSVePEC5%2FycYcA7bhW%2F%2Fu6zTytHzOyeEEZAj9yF8jREKIYz7hIz%2Bm4gioz%2Fd0uFLWAlsQo%2BpRvK7ckfm79OSQVfSBnBa%2BGi6z13JPvtSv3a9ygQ3rcCWK8v00%2FaZoGrk3nSS5U72D%2Fyg62EDN7u2pXoZlNNj3TZeyZTAHCST7%2BZNAwfYdxjGOeoWVZl7YToWNbdygFAZVSLIHG9BPLv2JAig%3D%3D" target="_blank" class="downloadlink icon-notlogged" title="下载">
+                                                    <i></i>
+                                                    <b>下载</b>
+                                                </a>
+                                                <a class="icon-html" href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvjMKNSQwBIl4wRdJzL0QEWzXcAnP8r1CXQr3sOk9lHqSVePEC5%2FycYcA7bhW%2F%2Fu6zbnZaO7pvXCpxRNHqXB9N1yKYUMOo8J8xduABzFUNW8cwchwR2FN4KCUBRwOPEA0KFoI06JeZj3AHASLOphhm2oAnR5FO8BkeNJ%2BjSDXO3jzq4Qi89k7RhHs%2BZ2T51F%2FP5vZrCLVJexoC%2Fgua2Mulk25u3ESXQ9C%2F8LAvjgHQOmYU2Gb4qyzvuwRCY426zL6aQ%3D%3D" target='_blank' title="HTML阅读">
+                                                    <i></i>
+                                                    HTML阅读
+                                                </a>
+                                                <a class="icon-collect" title="收藏" data-dbname="CJFQ" data-resource="JOURNAL" data-filename="JYJS202603041">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-quote" title="引用" href="javascript:void(0)">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-airead" target="_blank" href="https://ai.cnki.net/study?cid=Pe2nFq1PBOM11SpCErZ-LwM1UHjV0uMR_icN4IXwgichMhCjcDjVGFuDlqU6PwTIowlw-VNbSDjoen33UgKqlonDa1x0Roidi_RcpyaNH-4!&amp;mimetype=XML" title="CNKI AI阅读">
+                                                    <i></i>
+                                                    <b>CNKI AI阅读</b>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="seq">
+                                                <input class="cbItem" type="checkbox" data-cur="1" name="CookieName" value="Pe2nFq1PBOM11SpCErZ-LwM1UHjV0uMR_icN4IXwgif43yxD8T5PfQ2jLljIMrSjkFytGDMSEGr3XIFX2GQyEInDa1x0Roidi_RcpyaNH-4!" onclick="$(this).filenameClick()">2</input>
+                                            </td>
+                                            <td class="name">
+                                                <a class="fz14" target='_blank' href="https://kns.cnki.net/kcms2/article/abstract?v=_JlElU3EDUrSK7aXpU2h-XLUHLwiCUUk3DgBYGmJnR8dQrCTkydDkyXxBo-jayMU__nqZntT20HBegQdTTbszoOBXlXg4AWwHmLIHWj7cjxP2R-QWH_WZL-h3jjPQeVOkJqP6VTu8cT2UhIe7gajfKQQsL1twiE-kt5-U7XOxS3Yd7vgif4Kzg==&amp;uniplatform=NZKPT&amp;language=CHS">基于SpringBoot的采购信息管理系统的设计与实现</a>
+                                                <i class="freeIdent is-hide" title="Free" style="display: none;">免费</i>
+                                                <!--                <p class="name-mt" th:if="${!#strings.isEmpty(article.getMetadata().get('MTTI'))}" th:utext="#{Translate}+${article.getMetadata().get('MTTI')}"> </p>-->
+                                            </td>
+                                            <td class='author'>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUrSK7aXpU2h-WbQrmdg_ya1WQaZXCxfuCZ2T5RxvHAoAl8MnfyGZ7U3cANfBhavEzxBXKBW68VYVlyQKFpYpNA9fDrx_od7UyMk6HxiEJGfo-NOfIIVMnlQ&amp;uniplatform=NZKPT&amp;language=CHS">贾冲冲</a>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUrSK7aXpU2h-WbQrmdg_ya1fsrpKfTqanHxwb5O6vSh2Xk5wll-pWvT4EO17uVr1WRogO6eCYavR3S1NYUt67MWTSumJrQICGCmOpbZz-baZtcUYGxU3t1g&amp;uniplatform=NZKPT&amp;language=CHS">马文光</a>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUrSK7aXpU2h-WbQrmdg_ya1WQaZXCxfuCZnQAsVv2-6TfUOtOFDpD6-pRP_WdNitGlpDRz3rjL4M4g3IeOkJaoK6YOUdF4D8bINsqcHeOud30i0bGN2FNFx&amp;uniplatform=NZKPT&amp;language=CHS">王金龙</a>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUrSK7aXpU2h-WbQrmdg_ya1WQaZXCxfuCbZf3QMNILw46Og2Ag9B9P6n0g65C0H0zWxHCgzOr0VbdbzJ5ucwQ3mkKmMoTZ1A9VOVvNPD31CRODHAvGav7mt&amp;uniplatform=NZKPT&amp;language=CHS">郭旭东</a>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUrSK7aXpU2h-WbQrmdg_ya1WQaZXCxfuCZEaxZflndoYw8sEhnClOrOyiZqBIrT5pbDyGYBTJzJZZReMtEo68ByJFb5HPF7-XB52xHGaNvCzA==&amp;uniplatform=NZKPT&amp;language=CHS">高爽</a>
+                                            </td>
+                                            <td class="source">
+                                                <!-- 会议 表名是 IPFDTEMP 或者 IPFDPREP 的跳转knavi不加链接 -->
+                                                <p>
+                                                    <a target="_blank" href="https://navi.cnki.net/knavi/detail?p=LajMYrylUhB5AyHnH-sWI52KnsoZpR6chtsYdKSrmgP3ZZgR06Z1oar_er7-Bb-y3fWHcCF5JjwpsXsTKpjtvSmQYLhBUTzarfompdlphec=&amp;uniplatform=NZKPT">电脑编程技巧与维护</a>
+                                                </p>
+                                            </td>
+                                            <td class="date">2026-02-28</td>
+                                            <td class="data">
+                                                <span>期刊</span>
+                                            </td>
+                                            <td class="quote"></td>
+                                            <td class="download">
+                                                <div>
+                                                    <a class="downloadCnt" href='javascript:void(0);'>1856</a>
+                                                </div>
+                                            </td>
+                                            <td class="operat">
+                                                <a href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvjMKNSQwBIl4wRdJzL0QEWzXcAnP8r1CXQr3sOk9lHqS7mGUVTXWL92Ejm5%2BGMl%2FN8Km2RZD9xbY%2BuSutN5eNZYYz7hIz%2Bm4gioz%2Fd0uFLWAlsQo%2BpRvK7ckfm79OSQVfSBnBa%2BGi6z13JPvtSv3a9ygQ3rcCWK8v00%2FaZoGrk3nSS5U72D%2Fyg62EDN7u2pXoZlNNj3TZeyZTAHCST7%2BZNAwfYdxjGOeoWVZl7YToWNbdygFAZVSLIHG9BPLv2JAig%3D%3D" target="_blank" class="downloadlink icon-notlogged" title="下载">
+                                                    <i></i>
+                                                    <b>下载</b>
+                                                </a>
+                                                <a class="icon-html" href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvjMKNSQwBIl4wRdJzL0QEWzXcAnP8r1CXQr3sOk9lHqS7mGUVTXWL92Ejm5%2BGMl%2FN2a1OeEilWycilB4OgTrlI6KYUMOo8J8xduABzFUNW8cwchwR2FN4KCUBRwOPEA0KFoI06JeZj3AHASLOphhm2oAnR5FO8BkeNJ%2BjSDXO3jzq4Qi89k7RhHs%2BZ2T51F%2FP5vZrCLVJexoC%2Fgua2Mulk25u3ESXQ9C%2F8LAvjgHQOmYU2Gb4qyzvuwRCY426zL6aQ%3D%3D" target='_blank' title="HTML阅读">
+                                                    <i></i>
+                                                    HTML阅读
+                                                </a>
+                                                <a class="icon-collect" title="收藏" data-dbname="CJFQ" data-resource="JOURNAL" data-filename="DNBC202602030">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-quote" title="引用" href="javascript:void(0)">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-airead" target="_blank" href="https://ai.cnki.net/study?cid=Pe2nFq1PBOM11SpCErZ-LwM1UHjV0uMR_icN4IXwgif43yxD8T5PfQ2jLljIMrSjkFytGDMSEGr3XIFX2GQyEInDa1x0Roidi_RcpyaNH-4!&amp;mimetype=XML" title="CNKI AI阅读">
+                                                    <i></i>
+                                                    <b>CNKI AI阅读</b>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="seq">
+                                                <input class="cbItem" type="checkbox" data-cur="1" name="CookieName" value="Pe2nFq1PBOM11SpCErZ-LwM1UHjV0uMR_icN4IXwgifvNbbCxshULvPImoCjO_TlUBigiTzxtFA8yUJqf9kdh4nDa1x0Roidi_RcpyaNH-4!" onclick="$(this).filenameClick()">3</input>
+                                            </td>
+                                            <td class="name">
+                                                <a class="fz14" target='_blank' href="https://kns.cnki.net/kcms2/article/abstract?v=_JlElU3EDUqRX1_RLV_tj_Pd6QzEd78VpsuTmwdeTP81RunaPQcBY7SBk5R_OyPOYIj6s0laaHhPW1tHDzZoHlRXvx1Ad6HVW-PS9cCruAT2p2ep77ixx1c_xf94_fM5viNqQipGvUX2x1T-4HvF5-uxm3g28Mw0VvWdm68vj4Gj9asIbic4RA==&amp;uniplatform=NZKPT&amp;language=CHS">
+                                                    基于<font color='red'>JAVA</font>
+                                                    的宿舍管理系统实践案例设计
+                                                </a>
+                                                <i class="freeIdent is-hide" title="Free" style="display: none;">免费</i>
+                                                <!--                <p class="name-mt" th:if="${!#strings.isEmpty(article.getMetadata().get('MTTI'))}" th:utext="#{Translate}+${article.getMetadata().get('MTTI')}"> </p>-->
+                                            </td>
+                                            <td class='author'>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUrSK7aXpU2h-WbQrmdg_ya1h1VACSm70_GarN9Kf6ksVTm3D8NbEc6JXamhzBwlRlr_fL6HH_n4WXbO3y_LnibcVn_m7QpoI8L8tyOLefyD6rhv9WtJQYeQ&amp;uniplatform=NZKPT&amp;language=CHS">樊飞转</a>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUrSK7aXpU2h-WbQrmdg_ya1k9Cux55gdUdBpShII47ysapvl2zqxyB52UBzC6iyE73R4yxsoO--OQ5Wokg-20WhuOwGehrpMLK6lBR8mpDE-Yc0ht-4nO0k&amp;uniplatform=NZKPT&amp;language=CHS">付向艳</a>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUrSK7aXpU2h-WbQrmdg_ya1r1Y5je52vPM0n_bX58Vr79_mHMsOySy8mZKmIsGrdIrLJPW4rdh44ZiyjpSr1i7-rqUM0bAn-qQivNKjpK9TCA==&amp;uniplatform=NZKPT&amp;language=CHS">王璐</a>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUrSK7aXpU2h-WbQrmdg_ya1awWJUKY9CIedLkU3F9ITqsLFh8sOl1vEJQCQdm-anvYPWfax7ToQsBOmCz352gBjZdtZ2tEfmq9tqQBRl5uCDA==&amp;uniplatform=NZKPT&amp;language=CHS">李英</a>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUrSK7aXpU2h-WbQrmdg_ya1DKOehSL2UuqaYKRcm6IAajFd_1KtHo-x78KEk_BzVf4sZvNV5DsyuDs8MWdrjOHHkKWWyj55_Cnz3ePe4rhGMQ==&amp;uniplatform=NZKPT&amp;language=CHS">王乐</a>
+                                            </td>
+                                            <td class="source">
+                                                <!-- 会议 表名是 IPFDTEMP 或者 IPFDPREP 的跳转knavi不加链接 -->
+                                                <p>
+                                                    <a target="_blank" href="https://navi.cnki.net/knavi/detail?p=LajMYrylUhB5AyHnH-sWI52KnsoZpR6chtsYdKSrmgP3ZZgR06Z1oar_er7-Bb-yrxgqQ2qvnWJ9fhzsOmb8MSt5KpwMB0vU0UnUfoPZLrY=&amp;uniplatform=NZKPT">黑龙江科学</a>
+                                                </p>
+                                            </td>
+                                            <td class="date">2026-02-28</td>
+                                            <td class="data">
+                                                <span>期刊</span>
+                                            </td>
+                                            <td class="quote"></td>
+                                            <td class="download">
+                                                <div>
+                                                    <a class="downloadCnt" href='javascript:void(0);'>13</a>
+                                                </div>
+                                            </td>
+                                            <td class="operat">
+                                                <a href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvjMKNSQwBIl4wRdJzL0QEWzXcAnP8r1CXQr3sOk9lHqSVGaLzWXZMMYt64i9X50GY0ZsOy4hJZ%2B5R%2F%2BAwRThbYwYz7hIz%2Bm4gioz%2Fd0uFLWAlsQo%2BpRvK7ckfm79OSQVfSBnBa%2BGi6z13JPvtSv3a9ygQ3rcCWK8v00%2FaZoGrk3nSS5U72D%2Fyg62EDN7u2pXoWqDUP%2BPmFa0Hp0rl5C%2FnZIwfYdxjGOeoWVZl7YToWNbdygFAZVSLIHG9BPLv2JAig%3D%3D" target="_blank" class="downloadlink icon-notlogged" title="下载">
+                                                    <i></i>
+                                                    <b>下载</b>
+                                                </a>
+                                                <a class="icon-html" href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvjMKNSQwBIl4wRdJzL0QEWzXcAnP8r1CXQr3sOk9lHqSVGaLzWXZMMYt64i9X50GYwHVx1Ytp0uvPrki4iKN1eKKYUMOo8J8xduABzFUNW8cwchwR2FN4KCUBRwOPEA0KFoI06JeZj3AHASLOphhm2oAnR5FO8BkeNJ%2BjSDXO3jzq4Qi89k7RhHs%2BZ2T51F%2FPywYXSiwODzQVtVlxf%2FaOjq5u3ESXQ9C%2F8LAvjgHQOmYU2Gb4qyzvuwRCY426zL6aQ%3D%3D" target='_blank' title="HTML阅读">
+                                                    <i></i>
+                                                    HTML阅读
+                                                </a>
+                                                <a class="icon-collect" title="收藏" data-dbname="CJFQ" data-resource="JOURNAL" data-filename="HELJ202604038">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-quote" title="引用" href="javascript:void(0)">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-airead" target="_blank" href="https://ai.cnki.net/study?cid=Pe2nFq1PBOM11SpCErZ-LwM1UHjV0uMR_icN4IXwgifvNbbCxshULvPImoCjO_TlUBigiTzxtFA8yUJqf9kdh4nDa1x0Roidi_RcpyaNH-4!&amp;mimetype=XML" title="CNKI AI阅读">
+                                                    <i></i>
+                                                    <b>CNKI AI阅读</b>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="seq">
+                                                <input class="cbItem" type="checkbox" data-cur="1" name="CookieName" value="BIXc9s0YhSIO6ELAvT3bjAM1UHjV0uMR_icN4IXwgic1YbOQuQuNXaINuTDZ_d9cp1bIp1YuFN8-mbC791jcF9ctIktp0zacoCjse3pzLR4!" onclick="$(this).filenameClick()">4</input>
+                                            </td>
+                                            <td class="name">
+                                                <a class="fz14" target='_blank' href="https://kns.cnki.net/kcms2/article/abstract?v=_JlElU3EDUqRX1_RLV_tj_Pd6QzEd78V6c0aq5r5HPXVJm3LDlfqEkcUZEzu4Tm7lIZH51oESJakkpbX5mdBOXKtmHxDr6o5T5qUbb4oXDBXrfmn8MBftdxfqOgI528Ub6yCABMGduD-LKhL7wXRtjEEcNZkadjzhZLKZ3Ps_Iw7pyrif1VlNg==&amp;uniplatform=NZKPT&amp;language=CHS">
+                                                    基于“OBE+PBL”的<font color='red'>Java</font>
+                                                    程序设计课程教学改革研究
+                                                </a>
+                                                <i class="freeIdent is-hide" title="Free" style="display: none;">免费</i>
+                                                <!--                <p class="name-mt" th:if="${!#strings.isEmpty(article.getMetadata().get('MTTI'))}" th:utext="#{Translate}+${article.getMetadata().get('MTTI')}"> </p>-->
+                                            </td>
+                                            <td class='author'>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUqRX1_RLV_tj7Vghiy-WAgLCc7PeYRGty-HDwI5TEUkQPkHEWmCn22fjpa3iV3Dxssf0RXAae1Qc1ekjpMmJXCW1GHmB9zPAn-tHQbbbWzngQlf8q4kloso&amp;uniplatform=NZKPT&amp;language=CHS">熊思琪</a>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUqRX1_RLV_tj7Vghiy-WAgLCc7PeYRGty9VsYSWQ3wx4pdfw8D4iyoygDIfA0P3Dr7mtndMuzqobx16rPqK0ErGcA3h9guJs_UuzpFApBPRi55iSMLwAUXN&amp;uniplatform=NZKPT&amp;language=CHS">牛少温</a>
+                                            </td>
+                                            <td class="source">
+                                                <!-- 会议 表名是 IPFDTEMP 或者 IPFDPREP 的跳转knavi不加链接 -->
+                                                <p>
+                                                    <a target="_blank" href="https://navi.cnki.net/knavi/detail?p=LajMYrylUhDE82foMi_1Xa4aZo7XnyqQwVHmte6BPKisaiT0Vi_tPwN2VZjHsyFW1BHeWSfn-1gBdAfwWEs5LnevhezeqwCbFHwV3NGyBi8=&amp;uniplatform=NZKPT">知识窗(教师版)</a>
+                                                </p>
+                                            </td>
+                                            <td class="date">2026-02-28</td>
+                                            <td class="data">
+                                                <span>特色期刊</span>
+                                            </td>
+                                            <td class="quote"></td>
+                                            <td class="download">
+                                                <div>
+                                                    <a class="downloadCnt" href='javascript:void(0);'>6</a>
+                                                </div>
+                                            </td>
+                                            <td class="operat">
+                                                <a href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvlR0tREqzin%2BmztH2jayyX6p%2BRlV3K%2FDmuRfVukbpkaQlfhvln39QA3j9poOU9EuDnpK9FCElNRrOFpX6abBPxcYz7hIz%2Bm4gioz%2Fd0uFLWAlsQo%2BpRvK7ckfm79OSQVfSBnBa%2BGi6z13JPvtSv3a9ygQ3rcCWK8v00%2FaZoGrk3nSS5U72D%2Fyg62EDN7u2pXoWqDUP%2BPmFa0Hp0rl5C%2FnZIwfYdxjGOeoWVZl7YToWNbdygFAZVSLIHG9BPLv2JAig%3D%3D" target="_blank" class="downloadlink icon-notlogged" title="下载">
+                                                    <i></i>
+                                                    <b>下载</b>
+                                                </a>
+                                                <a class="icon-html" href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvlR0tREqzin%2BmztH2jayyX6p%2BRlV3K%2FDmuRfVukbpkaQlfhvln39QA3j9poOU9EuDh3vQG%2FsnL0Wa0laMWmklWaKYUMOo8J8xduABzFUNW8cwchwR2FN4KCUBRwOPEA0KFoI06JeZj3AHASLOphhm2oAnR5FO8BkeNJ%2BjSDXO3jzq4Qi89k7RhHs%2BZ2T51F%2FPywYXSiwODzQVtVlxf%2FaOjq5u3ESXQ9C%2F8LAvjgHQOmYU2Gb4qyzvuwRCY426zL6aQ%3D%3D" target='_blank' title="HTML阅读">
+                                                    <i></i>
+                                                    HTML阅读
+                                                </a>
+                                                <a class="icon-collect" title="收藏" data-dbname="CJFN" data-resource="JOURNAL" data-filename="ZSCH202602024">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-quote" title="引用" href="javascript:void(0)">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-airead" target="_blank" href="https://ai.cnki.net/study?cid=BIXc9s0YhSIO6ELAvT3bjAM1UHjV0uMR_icN4IXwgic1YbOQuQuNXaINuTDZ_d9cp1bIp1YuFN8-mbC791jcF9ctIktp0zacoCjse3pzLR4!&amp;mimetype=XML" title="CNKI AI阅读">
+                                                    <i></i>
+                                                    <b>CNKI AI阅读</b>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="seq">
+                                                <input class="cbItem" type="checkbox" data-cur="1" name="CookieName" value="Pe2nFq1PBOM11SpCErZ-LwM1UHjV0uMR_icN4IXwgieZG6z6n0q5iaFj5oSpxHMF1zNyIHYGHYI_pVg_chXZOonDa1x0Roidi_RcpyaNH-4!" onclick="$(this).filenameClick()">5</input>
+                                            </td>
+                                            <td class="name">
+                                                <a class="fz14" target='_blank' href="https://kns.cnki.net/kcms2/article/abstract?v=_JlElU3EDUqRX1_RLV_tj_Pd6QzEd78VpsuTmwdeTP_pibYmUuIG1CUSVs1rt6ebHjfK0Q9Se_BO0L-5h4Zm0TSvwO0sXXK8UFCHL7zz94OO-kZ1jjDPFABR0xo3Tg1n0JCpdw0ilLQdcTqSXeJq4yFukymED6Tm1K7LN55zrO6jk19LVz7tjg==&amp;uniplatform=NZKPT&amp;language=CHS">
+                                                    AI赋能下<font color='red'>Java</font>
+                                                    Web课程的知识图谱构建与教学实践
+                                                </a>
+                                                <i class="freeIdent is-hide" title="Free" style="display: none;">免费</i>
+                                                <!--                <p class="name-mt" th:if="${!#strings.isEmpty(article.getMetadata().get('MTTI'))}" th:utext="#{Translate}+${article.getMetadata().get('MTTI')}"> </p>-->
+                                            </td>
+                                            <td class='author'>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUqRX1_RLV_tj7Vghiy-WAgLe0_MWXsOXjYG-FuWg4wicfYMz7QemO3uGRCk7W_s-v44AbDMaaieJ9IEhd0jVZWRDZlNp7zc9Ya7snzoK3a8Kg==&amp;uniplatform=NZKPT&amp;language=CHS">张倩</a>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUqRX1_RLV_tj7Vghiy-WAgLLt86iob3z9U3N4e4h34-HtVS3r2eaPgRAkZflusrJm8vW_BWondTIXwKfuLVareKsH3ZB1lMZKQO41qPog62f8LzYxJbvxd5&amp;uniplatform=NZKPT&amp;language=CHS">许佳琦</a>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUqRX1_RLV_tj7Vghiy-WAgLeCCQLLgVw57ZzZV8Luo91PHZ0FgPXwAGaNbsg3B6EYgaBHDp14P3o87y4XDa-qmfGZlcyJTBEK8w5iDyY6wr5v1bRSn9_zj6&amp;uniplatform=NZKPT&amp;language=CHS">廖秀秀</a>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUqRX1_RLV_tj7Vghiy-WAgLW2uowTr2tSdrEYf5KQeLfT0fEwdWqViNwggWuesoQvEP5z0tfFzScHgj9yRww-VvqhY3ZMA3T4oV60W4R3Z96StLkTds2pCZ&amp;uniplatform=NZKPT&amp;language=CHS">陈昕叶</a>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUqRX1_RLV_tj7Vghiy-WAgLm_cxaTVp5vGNygoJbUjse7PR4vxDr6tCibxTMgOSqimpE28fqCC2GmwvJvLRx2Zt6JjTedZ-v8LKcNgpcISlhvMGh6sJw7_H&amp;uniplatform=NZKPT&amp;language=CHS">肖政宏</a>
+                                            </td>
+                                            <td class="source">
+                                                <!-- 会议 表名是 IPFDTEMP 或者 IPFDPREP 的跳转knavi不加链接 -->
+                                                <p>
+                                                    <a target="_blank" href="https://navi.cnki.net/knavi/detail?p=LajMYrylUhDE82foMi_1Xa4aZo7XnyqQYvQhYIPIqVQ_dn0-sImbevzfSd5qKbHbMoVbDnxWY_mWs0s-07r7MuC8EZEwTXY65EJlrv6fRRk=&amp;uniplatform=NZKPT">科教文汇</a>
+                                                </p>
+                                            </td>
+                                            <td class="date">2026-02-27</td>
+                                            <td class="data">
+                                                <span>期刊</span>
+                                            </td>
+                                            <td class="quote"></td>
+                                            <td class="download">
+                                                <div>
+                                                    <a class="downloadCnt" href='javascript:void(0);'>274</a>
+                                                </div>
+                                            </td>
+                                            <td class="operat">
+                                                <a href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvjMKNSQwBIl4wRdJzL0QEWzXcAnP8r1CXQr3sOk9lHqSyfgLP91IrcDBmFDybvi%2FcaPLlWBtVYTa7vjGO6HdPNIYz7hIz%2Bm4gioz%2Fd0uFLWAlsQo%2BpRvK7ckfm79OSQVfSBnBa%2BGi6z13JPvtSv3a9ygQ3rcCWK8v00%2FaZoGrk3nSS5U72D%2Fyg62EDN7u2pXoWqDUP%2BPmFa0Hp0rl5C%2FnZIwfYdxjGOeoWVZl7YToWNbdygFAZVSLIHG9BPLv2JAig%3D%3D" target="_blank" class="downloadlink icon-notlogged" title="下载">
+                                                    <i></i>
+                                                    <b>下载</b>
+                                                </a>
+                                                <a class="icon-html" href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvjMKNSQwBIl4wRdJzL0QEWzXcAnP8r1CXQr3sOk9lHqSyfgLP91IrcDBmFDybvi%2FcZnY%2FtmmMToKcdIHpalNhfGKYUMOo8J8xduABzFUNW8cwchwR2FN4KCUBRwOPEA0KFoI06JeZj3AHASLOphhm2oAnR5FO8BkeNJ%2BjSDXO3jzq4Qi89k7RhHs%2BZ2T51F%2FPywYXSiwODzQVtVlxf%2FaOjq5u3ESXQ9C%2F8LAvjgHQOmYU2Gb4qyzvuwRCY426zL6aQ%3D%3D" target='_blank' title="HTML阅读">
+                                                    <i></i>
+                                                    HTML阅读
+                                                </a>
+                                                <a class="icon-collect" title="收藏" data-dbname="CJFQ" data-resource="JOURNAL" data-filename="KJWH202604032">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-quote" title="引用" href="javascript:void(0)">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-airead" target="_blank" href="https://ai.cnki.net/study?cid=Pe2nFq1PBOM11SpCErZ-LwM1UHjV0uMR_icN4IXwgieZG6z6n0q5iaFj5oSpxHMF1zNyIHYGHYI_pVg_chXZOonDa1x0Roidi_RcpyaNH-4!&amp;mimetype=XML" title="CNKI AI阅读">
+                                                    <i></i>
+                                                    <b>CNKI AI阅读</b>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="seq">
+                                                <input class="cbItem" type="checkbox" data-cur="1" name="CookieName" value="Pe2nFq1PBOM11SpCErZ-LwM1UHjV0uMR_icN4IXwgidz3imQmYa34UT8K6ZXNdezPTUrUFxNMo5KEoSWDh_ml4nDa1x0Roidi_RcpyaNH-4!" onclick="$(this).filenameClick()">6</input>
+                                            </td>
+                                            <td class="name">
+                                                <a class="fz14" target='_blank' href="https://kns.cnki.net/kcms2/article/abstract?v=_JlElU3EDUpPcAFh_QzeMiMoN-75aZ-vxiJOspmh6QV6sGnIQeScXxFqtj2_pE9myx4_aX4Uf_5UklY6kHFk-7QV8uEJuWelNNnKLyUVHZPAE65LQLxiCxLXfwoyfmvgS2Nce7fF2Ebs77xuKYf2ZzYqhbcQVYlhX9FYQkZnYSuU6WSXo1lzmA==&amp;uniplatform=NZKPT&amp;language=CHS">一种高并发高吞吐量数据传输技术研究与实现</a>
+                                                <i class="freeIdent is-hide" title="Free" style="display: none;">免费</i>
+                                                <!--                <p class="name-mt" th:if="${!#strings.isEmpty(article.getMetadata().get('MTTI'))}" th:utext="#{Translate}+${article.getMetadata().get('MTTI')}"> </p>-->
+                                            </td>
+                                            <td class='author'>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUpPcAFh_QzeMqjN7f49x5j_nMSMjHWoHQrvGt2_FitMLtgUO_CEmZImb_Lri4ExibhjemOxsGtB4mg2hORy1h2RAvL23yTdXR94ctPGPzAi88Aorb8LgjQI&amp;uniplatform=NZKPT&amp;language=CHS">杜培明</a>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUpPcAFh_QzeMqjN7f49x5j_9Lltq882MECMNTZjnIzHOIVeJukcXhHnVkYqqP66jKdZTP6lwjbOt3Y2EqLShhrQS15F-p8x6XrodITuEWHEsr_qEDwOdkwk&amp;uniplatform=NZKPT&amp;language=CHS">邹仁成</a>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUpPcAFh_QzeMqjN7f49x5j_m09_QoDJHKPYJRYmaj-VMde2HU0RJT9TL20rb5T0gxu8TPcJUupxa7d_zf-YZXp4YNDe2lCCfWCv_yVFTWadJg==&amp;uniplatform=NZKPT&amp;language=CHS">王磊</a>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUpPcAFh_QzeMqjN7f49x5j_2liNbViOKoT0lNZvXLKZda92LAPXI3EBh1axwDa4F1ipxcX7guP1wum6pq_8w-eSPafgNly6ev3AFgG0Lt-29_BVfYPLRq8K&amp;uniplatform=NZKPT&amp;language=CHS">陈真如</a>
+                                            </td>
+                                            <td class="source">
+                                                <!-- 会议 表名是 IPFDTEMP 或者 IPFDPREP 的跳转knavi不加链接 -->
+                                                <p>
+                                                    <a target="_blank" href="https://navi.cnki.net/knavi/detail?p=LajMYrylUhBB-C-9X0yzaxvQI2GYADtzdhPxaVFwnn-Hp0jyvDMEh8y3KghMRjeCEZ1HkekZdRh4CW43wnJdmGcKuf9DEeVd-dkeySZ8TLA=&amp;uniplatform=NZKPT">工业控制计算机</a>
+                                                </p>
+                                            </td>
+                                            <td class="date">2026-02-25</td>
+                                            <td class="data">
+                                                <span>期刊</span>
+                                            </td>
+                                            <td class="quote"></td>
+                                            <td class="download">
+                                                <div>
+                                                    <a class="downloadCnt" href='javascript:void(0);'>17</a>
+                                                </div>
+                                            </td>
+                                            <td class="operat">
+                                                <a href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvjMKNSQwBIl4wRdJzL0QEWzXcAnP8r1CXQr3sOk9lHqSZm3qEBhsoxA1ocBuULOpMKdvtwj5dLyQ6T5r91aPY%2FoYz7hIz%2Bm4gioz%2Fd0uFLWAlsQo%2BpRvK7ckfm79OSQVfSBnBa%2BGi6z13JPvtSv3a9ygQ3rcCWK8v00%2FaZoGrk3nSS5U72D%2Fyg62EDN7u2pXoa5Yd8FqgsdM1%2FgsmpR2cLIwfYdxjGOeoWVZl7YToWNbdygFAZVSLIHG9BPLv2JAig%3D%3D" target="_blank" class="downloadlink icon-notlogged" title="下载">
+                                                    <i></i>
+                                                    <b>下载</b>
+                                                </a>
+                                                <a class="icon-html" href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvjMKNSQwBIl4wRdJzL0QEWzXcAnP8r1CXQr3sOk9lHqSZm3qEBhsoxA1ocBuULOpMGq%2Fd%2B0w45QNRZbhYfUb91GKYUMOo8J8xduABzFUNW8cwchwR2FN4KCUBRwOPEA0KFoI06JeZj3AHASLOphhm2oAnR5FO8BkeNJ%2BjSDXO3jzq4Qi89k7RhHs%2BZ2T51F%2FP2NH%2BIWURyHu%2BuetmD7ou025u3ESXQ9C%2F8LAvjgHQOmYU2Gb4qyzvuwRCY426zL6aQ%3D%3D" target='_blank' title="HTML阅读">
+                                                    <i></i>
+                                                    HTML阅读
+                                                </a>
+                                                <a class="icon-collect" title="收藏" data-dbname="CJFQ" data-resource="JOURNAL" data-filename="GYKJ202602004">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-quote" title="引用" href="javascript:void(0)">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-airead" target="_blank" href="https://ai.cnki.net/study?cid=Pe2nFq1PBOM11SpCErZ-LwM1UHjV0uMR_icN4IXwgidz3imQmYa34UT8K6ZXNdezPTUrUFxNMo5KEoSWDh_ml4nDa1x0Roidi_RcpyaNH-4!&amp;mimetype=XML" title="CNKI AI阅读">
+                                                    <i></i>
+                                                    <b>CNKI AI阅读</b>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="seq">
+                                                <input class="cbItem" type="checkbox" data-cur="1" name="CookieName" value="Pe2nFq1PBOM11SpCErZ-LwM1UHjV0uMR_icN4IXwgicgCQs5WPkMj7QqYVKPfE9_ZgzSVu4Ovh4Es-tL4cwu6YnDa1x0Roidi_RcpyaNH-4!" onclick="$(this).filenameClick()">7</input>
+                                            </td>
+                                            <td class="name">
+                                                <a class="fz14" target='_blank' href="https://kns.cnki.net/kcms2/article/abstract?v=_JlElU3EDUpPcAFh_QzeMiMoN-75aZ-vxiJOspmh6QVR25wakxhriyKpCyuZli4pyYQG6unP-9w_b8y0vnvb41ig47u4tD_uTnD7bufwE-xajsUh5-WzKaDeLNBcELv1bG-PrIqdK3NKiuzuaRsYTOIcGWZWFBiPdVy3iwCiayHvjmGWhId-Sw==&amp;uniplatform=NZKPT&amp;language=CHS">公务用车预约平台的设计与实现</a>
+                                                <i class="freeIdent is-hide" title="Free" style="display: none;">免费</i>
+                                                <!--                <p class="name-mt" th:if="${!#strings.isEmpty(article.getMetadata().get('MTTI'))}" th:utext="#{Translate}+${article.getMetadata().get('MTTI')}"> </p>-->
+                                            </td>
+                                            <td class='author'>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUpPcAFh_QzeMqjN7f49x5j_46Z_wK8MAVWYJtZPueSI4_WThoKuAsbVJPuTiYkPqnBLlNlUk4X1IQ2QXSiS7tMNZORkQO_BdLBP-5g4TcHD1Q==&amp;uniplatform=NZKPT&amp;language=CHS">孙旭</a>
+                                            </td>
+                                            <td class="source">
+                                                <!-- 会议 表名是 IPFDTEMP 或者 IPFDPREP 的跳转knavi不加链接 -->
+                                                <p>
+                                                    <a target="_blank" href="https://navi.cnki.net/knavi/detail?p=LajMYrylUhBB-C-9X0yzaxvQI2GYADtzdhPxaVFwnn-Hp0jyvDMEh8y3KghMRjeCbOdw0TJgI0-FM5TzSXwA-7_9ht8SZTakK4n5a5EiTaM=&amp;uniplatform=NZKPT">现代信息科技</a>
+                                                </p>
+                                            </td>
+                                            <td class="date">2026-02-25</td>
+                                            <td class="data">
+                                                <span>期刊</span>
+                                            </td>
+                                            <td class="quote"></td>
+                                            <td class="download">
+                                                <div>
+                                                    <a class="downloadCnt" href='javascript:void(0);'>83</a>
+                                                </div>
+                                            </td>
+                                            <td class="operat">
+                                                <a href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvjMKNSQwBIl4wRdJzL0QEWzXcAnP8r1CXQr3sOk9lHqS0JvkiLFjTMCeHsPm%2BDLXpZzcDXIpGCe0JxGAAN9J3P8Yz7hIz%2Bm4gioz%2Fd0uFLWAlsQo%2BpRvK7ckfm79OSQVfSBnBa%2BGi6z13JPvtSv3a9ygQ3rcCWK8v00%2FaZoGrk3nSS5U72D%2Fyg62EDN7u2pXoa5Yd8FqgsdM1%2FgsmpR2cLIwfYdxjGOeoWVZl7YToWNbdygFAZVSLIHG9BPLv2JAig%3D%3D" target="_blank" class="downloadlink icon-notlogged" title="下载">
+                                                    <i></i>
+                                                    <b>下载</b>
+                                                </a>
+                                                <a class="icon-html" href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvjMKNSQwBIl4wRdJzL0QEWzXcAnP8r1CXQr3sOk9lHqS0JvkiLFjTMCeHsPm%2BDLXpRUqsdrHOSOhNmHs%2BNeO0rmKYUMOo8J8xduABzFUNW8cwchwR2FN4KCUBRwOPEA0KFoI06JeZj3AHASLOphhm2oAnR5FO8BkeNJ%2BjSDXO3jzq4Qi89k7RhHs%2BZ2T51F%2FP2NH%2BIWURyHu%2BuetmD7ou025u3ESXQ9C%2F8LAvjgHQOmYU2Gb4qyzvuwRCY426zL6aQ%3D%3D" target='_blank' title="HTML阅读">
+                                                    <i></i>
+                                                    HTML阅读
+                                                </a>
+                                                <a class="icon-collect" title="收藏" data-dbname="CJFQ" data-resource="JOURNAL" data-filename="XDXK202604018">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-quote" title="引用" href="javascript:void(0)">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-airead" target="_blank" href="https://ai.cnki.net/study?cid=Pe2nFq1PBOM11SpCErZ-LwM1UHjV0uMR_icN4IXwgicgCQs5WPkMj7QqYVKPfE9_ZgzSVu4Ovh4Es-tL4cwu6YnDa1x0Roidi_RcpyaNH-4!&amp;mimetype=XML" title="CNKI AI阅读">
+                                                    <i></i>
+                                                    <b>CNKI AI阅读</b>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="seq">
+                                                <input class="cbItem" type="checkbox" data-cur="1" name="CookieName" value="Pe2nFq1PBOM11SpCErZ-LwM1UHjV0uMR_icN4IXwgieEJm9sbpW-_7_URKftxUIFO1x0QE3n8Tk4LyQoSg7IXInDa1x0Roidi_RcpyaNH-4!" onclick="$(this).filenameClick()">8</input>
+                                            </td>
+                                            <td class="name">
+                                                <a class="fz14" target='_blank' href="https://kns.cnki.net/kcms2/article/abstract?v=_JlElU3EDUq_X1kFfU4hPvWrRS0qLxh_RE0w3fzazLsUx6gkxmUniBe2TamZ-8fVmYLLgk1MCGgnraf_NJPtzMo8K_ET4BAvHNpfQ9zQ4ZHRxhosnj47Zz53Wn6uB2DNMCInjqqN-Lm74HkRy5NpacotYfyi1GSomcv2qKmO9j2qAvICoYNndA==&amp;uniplatform=NZKPT&amp;language=CHS">氛围编程在高职Web后端开发教学的实践与探索</a>
+                                                <i class="freeIdent is-hide" title="Free" style="display: none;">免费</i>
+                                                <!--                <p class="name-mt" th:if="${!#strings.isEmpty(article.getMetadata().get('MTTI'))}" th:utext="#{Translate}+${article.getMetadata().get('MTTI')}"> </p>-->
+                                            </td>
+                                            <td class='author'>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUq_X1kFfU4hPk3Hf9EdBcN7dV67oFTKFfxyIHAe8HzHwp3YlBOlBfpd6P_bKAefkxII4YLBMEWfUpEG6GlEEjSmeq0CBxOvazJlsazGLdtpojRl26QhLWFI&amp;uniplatform=NZKPT&amp;language=CHS">王安涛</a>
+                                            </td>
+                                            <td class="source">
+                                                <!-- 会议 表名是 IPFDTEMP 或者 IPFDPREP 的跳转knavi不加链接 -->
+                                                <p>
+                                                    <a target="_blank" href="https://navi.cnki.net/knavi/detail?p=LajMYrylUhBqx2xeWdRMu1KhEqR07FJDlwe8KJRF0y44zE2i2o1S1WQNfHA8G2uLBW-V4K1Zyy7D82hnWCgKqyj7ZrdwP7hee5OrRv_4bQ4=&amp;uniplatform=NZKPT">计算机时代</a>
+                                                </p>
+                                            </td>
+                                            <td class="date">2026-02-20</td>
+                                            <td class="data">
+                                                <span>期刊</span>
+                                            </td>
+                                            <td class="quote"></td>
+                                            <td class="download">
+                                                <div>
+                                                    <a class="downloadCnt" href='javascript:void(0);'>96</a>
+                                                </div>
+                                            </td>
+                                            <td class="operat">
+                                                <a href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvjMKNSQwBIl4wRdJzL0QEWzXcAnP8r1CXQr3sOk9lHqStNGkTM4h2hVUoNo5czdmRyslEBfnx8LltRp1NJ9jAjgYz7hIz%2Bm4gioz%2Fd0uFLWAlsQo%2BpRvK7ckfm79OSQVfSBnBa%2BGi6z13JPvtSv3a9ygQ3rcCWK8v00%2FaZoGrk3nSS5U72D%2Fyg62EDN7u2pXodCt3%2FEyWhdOraRDASrhEmkwfYdxjGOeoWVZl7YToWNbdygFAZVSLIHG9BPLv2JAig%3D%3D" target="_blank" class="downloadlink icon-notlogged" title="下载">
+                                                    <i></i>
+                                                    <b>下载</b>
+                                                </a>
+                                                <a class="icon-html" href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvjMKNSQwBIl4wRdJzL0QEWzXcAnP8r1CXQr3sOk9lHqStNGkTM4h2hVUoNo5czdmR6VHsxuA2REfwen1AvQVRy%2BKYUMOo8J8xduABzFUNW8cwchwR2FN4KCUBRwOPEA0KFoI06JeZj3AHASLOphhm2oAnR5FO8BkeNJ%2BjSDXO3jzq4Qi89k7RhHs%2BZ2T51F%2FP4dab5slfyrthB7%2FVJCcr1u5u3ESXQ9C%2F8LAvjgHQOmYU2Gb4qyzvuwRCY426zL6aQ%3D%3D" target='_blank' title="HTML阅读">
+                                                    <i></i>
+                                                    HTML阅读
+                                                </a>
+                                                <a class="icon-collect" title="收藏" data-dbname="CJFQ" data-resource="JOURNAL" data-filename="JSJS202602020">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-quote" title="引用" href="javascript:void(0)">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-airead" target="_blank" href="https://ai.cnki.net/study?cid=Pe2nFq1PBOM11SpCErZ-LwM1UHjV0uMR_icN4IXwgieEJm9sbpW-_7_URKftxUIFO1x0QE3n8Tk4LyQoSg7IXInDa1x0Roidi_RcpyaNH-4!&amp;mimetype=XML" title="CNKI AI阅读">
+                                                    <i></i>
+                                                    <b>CNKI AI阅读</b>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="seq">
+                                                <input class="cbItem" type="checkbox" data-cur="1" name="CookieName" value="Pe2nFq1PBOM11SpCErZ-LwM1UHjV0uMR_icN4IXwgie_-ds-4kwa9MQEkk5f_PT0L_CGkyoprKKA7EvKxmuzHonDa1x0Roidi_RcpyaNH-4!" onclick="$(this).filenameClick()">9</input>
+                                            </td>
+                                            <td class="name">
+                                                <a class="fz14" target='_blank' href="https://kns.cnki.net/kcms2/article/abstract?v=_JlElU3EDUq_X1kFfU4hPvWrRS0qLxh_RE0w3fzazLtMqeE6hy-7NXwEm6EbjF1Y6OTJn43PMoU6-jOu3esbokNjavMp0FyMaOeTbeGPGex86IX5v_6E-ciNWAr3J9c9ooH7IPiXoXDVEVbtvRcHGUo0DoOOA_RT8iN3HY-sXO5U-X5crEB9cg==&amp;uniplatform=NZKPT&amp;language=CHS">基于Apriori算法的人才需求分析</a>
+                                                <i class="freeIdent is-hide" title="Free" style="display: none;">免费</i>
+                                                <!--                <p class="name-mt" th:if="${!#strings.isEmpty(article.getMetadata().get('MTTI'))}" th:utext="#{Translate}+${article.getMetadata().get('MTTI')}"> </p>-->
+                                            </td>
+                                            <td class='author'>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUq_X1kFfU4hPk3Hf9EdBcN78a5GjwOme9OyweFaOHj52TIArB7h3ZKfdOWPJ87rXMfQ0BNN3RK8XDv_QrcsSiCX0OrrMf77eX0lOmjoBjJL7w==&amp;uniplatform=NZKPT&amp;language=CHS">郑翊</a>
+                                            </td>
+                                            <td class="source">
+                                                <!-- 会议 表名是 IPFDTEMP 或者 IPFDPREP 的跳转knavi不加链接 -->
+                                                <p>
+                                                    <a target="_blank" href="https://navi.cnki.net/knavi/detail?p=LajMYrylUhBqx2xeWdRMu1KhEqR07FJDlwe8KJRF0y44zE2i2o1S1WQNfHA8G2uLcMuyYGwBnW9XP-ZqAli-fo0mgplN4qeLEm778vJShNQ=&amp;uniplatform=NZKPT">山西电子技术</a>
+                                                </p>
+                                            </td>
+                                            <td class="date">2026-02-15</td>
+                                            <td class="data">
+                                                <span>期刊</span>
+                                            </td>
+                                            <td class="quote"></td>
+                                            <td class="download">
+                                                <div>
+                                                    <a class="downloadCnt" href='javascript:void(0);'>38</a>
+                                                </div>
+                                            </td>
+                                            <td class="operat">
+                                                <a href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvjMKNSQwBIl4wRdJzL0QEWzXcAnP8r1CXQr3sOk9lHqSxpe1sTiMx3laWygBHnx8fNYaLWgDYZvestTsJBF2sn0Yz7hIz%2Bm4gioz%2Fd0uFLWAlsQo%2BpRvK7ckfm79OSQVfSBnBa%2BGi6z13JPvtSv3a9ygQ3rcCWK8v00%2FaZoGrk3nSS5U72D%2Fyg62EDN7u2pXodCt3%2FEyWhdOraRDASrhEmkwfYdxjGOeoWVZl7YToWNbdygFAZVSLIHG9BPLv2JAig%3D%3D" target="_blank" class="downloadlink icon-notlogged" title="下载">
+                                                    <i></i>
+                                                    <b>下载</b>
+                                                </a>
+                                                <a class="icon-html" href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvjMKNSQwBIl4wRdJzL0QEWzXcAnP8r1CXQr3sOk9lHqSxpe1sTiMx3laWygBHnx8fGDB4TY6SWrPgW4F12qwBruKYUMOo8J8xduABzFUNW8cwchwR2FN4KCUBRwOPEA0KFoI06JeZj3AHASLOphhm2oAnR5FO8BkeNJ%2BjSDXO3jzq4Qi89k7RhHs%2BZ2T51F%2FP4dab5slfyrthB7%2FVJCcr1u5u3ESXQ9C%2F8LAvjgHQOmYU2Gb4qyzvuwRCY426zL6aQ%3D%3D" target='_blank' title="HTML阅读">
+                                                    <i></i>
+                                                    HTML阅读
+                                                </a>
+                                                <a class="icon-collect" title="收藏" data-dbname="CJFQ" data-resource="JOURNAL" data-filename="SXDS202601031">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-quote" title="引用" href="javascript:void(0)">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-airead" target="_blank" href="https://ai.cnki.net/study?cid=Pe2nFq1PBOM11SpCErZ-LwM1UHjV0uMR_icN4IXwgie_-ds-4kwa9MQEkk5f_PT0L_CGkyoprKKA7EvKxmuzHonDa1x0Roidi_RcpyaNH-4!&amp;mimetype=XML" title="CNKI AI阅读">
+                                                    <i></i>
+                                                    <b>CNKI AI阅读</b>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="seq">
+                                                <input class="cbItem" type="checkbox" data-cur="1" name="CookieName" value="Pe2nFq1PBOM11SpCErZ-LwM1UHjV0uMR_icN4IXwgidRL-FBO3PBhRM2krxtC14P_tpvkuF64Tvt64VxSItvlonDa1x0Roidi_RcpyaNH-4!" onclick="$(this).filenameClick()">10</input>
+                                            </td>
+                                            <td class="name">
+                                                <a class="fz14" target='_blank' href="https://kns.cnki.net/kcms2/article/abstract?v=_JlElU3EDUp9hJn9zMe-HWWj5lHvuulHcJMA91htR0sHoSVEVhSOt6k7J_3BTuvCXxSJoKcltCo_Sxq-EUYbOK0aDFyRZDNkN7tla1_W3YANNQk90SfX4Zq4PE3cSYW9wWyFaidAhDtDcgxjkL03Vjz703kM_o2NfeEL-gYgdlwxyXMZZaPjlA==&amp;uniplatform=NZKPT&amp;language=CHS">片上操作系统应用C语言子集及扩展设计</a>
+                                                <i class="freeIdent is-hide" title="Free" style="display: none;">免费</i>
+                                                <!--                <p class="name-mt" th:if="${!#strings.isEmpty(article.getMetadata().get('MTTI'))}" th:utext="#{Translate}+${article.getMetadata().get('MTTI')}"> </p>-->
+                                            </td>
+                                            <td class='author'>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUp9hJn9zMe-HV31CTq-fr97JYahH_AZib7ILHdWFquyqO-NABko2k0hE4ak7rnwDuq5_1zIcyY2GGm5PXPwMr-z1Et7HL065oFnXU1WIbk1MkJrMuXot3ti&amp;uniplatform=NZKPT&amp;language=CHS">曹国顺</a>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUp9hJn9zMe-HV31CTq-fr972MHJo6FsKOoTpvJJWl8MDkgxn6dt9brHo2OxiT9vOWhDt5TVZaQcMB2DmUIXq0jvL8vDi33XoTotNJUdhQXskA==&amp;uniplatform=NZKPT&amp;language=CHS">耿力</a>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUp9hJn9zMe-HV31CTq-fr97nN3JiFI5yV9o4VGIi9L8a7l6lk_Dm3Tfp_JtI9erVsRGXXkzdHyz-AmHTZcrWdQmCzOO6nXqBMqYNHmDUC_gTw==&amp;uniplatform=NZKPT&amp;language=CHS">付睿</a>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUp9hJn9zMe-HV31CTq-fr97JKg2QX_0h5s8UF--WhwzqWL72IryUaoV_tXySHaafji_nlmdpVCl0mU5gvjZ6f-K1UXxfIaig0KI6IkRFaQnbg==&amp;uniplatform=NZKPT&amp;language=CHS">高健</a>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUp9hJn9zMe-HV31CTq-fr97ab42-E-wE8y96i01soC9Z6ONII7nnTcY64HyMZONWRY8BAwfMEzm6YMEItlG7Ga4p2cjT0VHmke-T3J9whCSxuSRgUYfvFRL&amp;uniplatform=NZKPT&amp;language=CHS">何碧波</a>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUp9hJn9zMe-HV31CTq-fr97N06uPdpWJL2147deFRPIZy4dfH0zbiTxSp8PvJEYlrMY6hOZuG-ekcoGC8a59TsLTQVo0d_xW0pX1m1r498AaSS4luw_b7wV&amp;uniplatform=NZKPT&amp;language=CHS">袁桃鸿</a>
+                                            </td>
+                                            <td class="source">
+                                                <!-- 会议 表名是 IPFDTEMP 或者 IPFDPREP 的跳转knavi不加链接 -->
+                                                <p>
+                                                    <a target="_blank" href="https://navi.cnki.net/knavi/detail?p=LajMYrylUhDhNNRJ1bvp0H_sIAWI_zH6LuOxCHgObclshV1jGwVk4lTrdzfVUFY489OGbVdThycexUIZttH_l2oCor8Tm8cp4mi21-i9pUQ=&amp;uniplatform=NZKPT">信息技术与标准化</a>
+                                                </p>
+                                            </td>
+                                            <td class="date">2026-02-11</td>
+                                            <td class="data">
+                                                <span>期刊</span>
+                                            </td>
+                                            <td class="quote"></td>
+                                            <td class="download">
+                                                <div>
+                                                    <a class="downloadCnt" href='javascript:void(0);'>15</a>
+                                                </div>
+                                            </td>
+                                            <td class="operat">
+                                                <a href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvjMKNSQwBIl4wRdJzL0QEWzXcAnP8r1CXQr3sOk9lHqSYiuqRaQRPZxWKtq68q6MLGSr9Mjc0Obs%2FENV8l92oNQYz7hIz%2Bm4gioz%2Fd0uFLWAlsQo%2BpRvK7ckfm79OSQVfSBnBa%2BGi6z13JPvtSv3a9ygQ3rcCWK8v00%2FaZoGrk3nSS5U72D%2Fyg62EDN7u2pXoaB%2BZdJsr%2FK7ccuZF%2BvLke8wfYdxjGOeoWVZl7YToWNbdygFAZVSLIHG9BPLv2JAig%3D%3D" target="_blank" class="downloadlink icon-notlogged" title="下载">
+                                                    <i></i>
+                                                    <b>下载</b>
+                                                </a>
+                                                <a class="icon-html" href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvjMKNSQwBIl4wRdJzL0QEWzXcAnP8r1CXQr3sOk9lHqSYiuqRaQRPZxWKtq68q6MLAWUZCLMr2IpmELzI55%2BhAWKYUMOo8J8xduABzFUNW8cwchwR2FN4KCUBRwOPEA0KFoI06JeZj3AHASLOphhm2oAnR5FO8BkeNJ%2BjSDXO3jzq4Qi89k7RhHs%2BZ2T51F%2FP0cECyrGsRytXO1vujSOVji5u3ESXQ9C%2F8LAvjgHQOmYU2Gb4qyzvuwRCY426zL6aQ%3D%3D" target='_blank' title="HTML阅读">
+                                                    <i></i>
+                                                    HTML阅读
+                                                </a>
+                                                <a class="icon-collect" title="收藏" data-dbname="CJFQ" data-resource="JOURNAL" data-filename="DZBZ2026Z1028">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-quote" title="引用" href="javascript:void(0)">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-airead" target="_blank" href="https://ai.cnki.net/study?cid=Pe2nFq1PBOM11SpCErZ-LwM1UHjV0uMR_icN4IXwgidRL-FBO3PBhRM2krxtC14P_tpvkuF64Tvt64VxSItvlonDa1x0Roidi_RcpyaNH-4!&amp;mimetype=XML" title="CNKI AI阅读">
+                                                    <i></i>
+                                                    <b>CNKI AI阅读</b>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="seq">
+                                                <input class="cbItem" type="checkbox" data-cur="1" name="CookieName" value="Pe2nFq1PBOM11SpCErZ-LwM1UHjV0uMR_icN4IXwgiefRAN-sArsxtEjdvXAaqldpIV_Ag65CZmFB5lWxK-ZConDa1x0Roidi_RcpyaNH-4!" onclick="$(this).filenameClick()">11</input>
+                                            </td>
+                                            <td class="name">
+                                                <a class="fz14" target='_blank' href="https://kns.cnki.net/kcms2/article/abstract?v=_JlElU3EDUp9hJn9zMe-HWWj5lHvuulHcJMA91htR0vNt3oavQEV5ksoMAWIJ8-p7hBOZ_TfH8y87WET4EBYvofIwMoVD_E8zqpaK48oW30puKLX-PMaMtr2yp9GB5Uejp_RAkIlmjMiSo6aLI2eNox7DGfw3Elag4-VaePub6OD3CQGB61chA==&amp;uniplatform=NZKPT&amp;language=CHS">基于大模型驱动的跨语言知识迁移的按需自动化API指南生成（英文）</a>
+                                                <i class="freeIdent is-hide" title="Free" style="display: none;">免费</i>
+                                                <!--                <p class="name-mt" th:if="${!#strings.isEmpty(article.getMetadata().get('MTTI'))}" th:utext="#{Translate}+${article.getMetadata().get('MTTI')}"> </p>-->
+                                            </td>
+                                            <td class='author'>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUp9hJn9zMe-HV31CTq-fr97pOKKclWmBs9v7JC7evYp61SEP6oR9LiC-FmOOZtkXsnaBgau4I9HpuWFw8zRzrsNh-qq4AuM8cx4wc_GNvYwoVVH9kvAmKHT&amp;uniplatform=NZKPT&amp;language=CHS">刘智萍</a>
+                                            </td>
+                                            <td class="source">
+                                                <!-- 会议 表名是 IPFDTEMP 或者 IPFDPREP 的跳转knavi不加链接 -->
+                                                <p>
+                                                    <a target="_blank" href="https://navi.cnki.net/knavi/detail?p=LajMYrylUhDhNNRJ1bvp0H_sIAWI_zH6LuOxCHgObclshV1jGwVk4lTrdzfVUFY4Meo0bn7pDwya8WG6KbexzD3YSjyKSYy0UhQNhYOxUXk=&amp;uniplatform=NZKPT">Wuhan University Journal of Natural Sciences</a>
+                                                </p>
+                                            </td>
+                                            <td class="date">2026-02-11</td>
+                                            <td class="data">
+                                                <span>期刊</span>
+                                            </td>
+                                            <td class="quote"></td>
+                                            <td class="download">
+                                                <div>
+                                                    <a class="downloadCnt" href='javascript:void(0);'>20</a>
+                                                </div>
+                                            </td>
+                                            <td class="operat">
+                                                <a href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvjMKNSQwBIl4wRdJzL0QEWzXcAnP8r1CXQr3sOk9lHqSE7X4Z8CdL8dUombjC0fdQhB3Rk%2Fg9G%2Fv2sdF4G%2FgtO0Yz7hIz%2Bm4gioz%2Fd0uFLWAlsQo%2BpRvK7ckfm79OSQVfSBnBa%2BGi6z13JPvtSv3a9ygQ3rcCWK8v00%2FaZoGrk3nSS5U72D%2Fyg62EDN7u2pXoaB%2BZdJsr%2FK7ccuZF%2BvLke8wfYdxjGOeoWVZl7YToWNbdygFAZVSLIHG9BPLv2JAig%3D%3D" target="_blank" class="downloadlink icon-notlogged" title="下载">
+                                                    <i></i>
+                                                    <b>下载</b>
+                                                </a>
+                                                <a class="icon-read" target="online_open" href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvjMKNSQwBIl4wRdJzL0QEWzXcAnP8r1CXQr3sOk9lHqSE7X4Z8CdL8dUombjC0fdQl4B%2BagsgdeWltCU3RqHn1%2B96ALiqxAdguwT1Naz%2BHyVwddxEU3rL3oTHoiWc6PitFK57xT%2B8LhM%2BfEqYWvBGm0igmLMld3nSvbU4a5%2BOkNaUlSU0HSLnl9m7MwOtW%2FIk7TMXXIPwjrobcqVeWSdOh5lgv7q8C%2BP7FPVW3hwYPcqveGzrp%2B41EH7caBaJ8FVkg%3D%3D" title="原版阅读">
+                                                    <i></i>
+                                                    <b>原版阅读</b>
+                                                </a>
+                                                <a class="icon-collect" title="收藏" data-dbname="CJFQ" data-resource="JOURNAL" data-filename="WHDZ202601009">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-quote" title="引用" href="javascript:void(0)">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-airead" target="_blank" href="https://ai.cnki.net/study?cid=Pe2nFq1PBOM11SpCErZ-LwM1UHjV0uMR_icN4IXwgiefRAN-sArsxtEjdvXAaqldpIV_Ag65CZmFB5lWxK-ZConDa1x0Roidi_RcpyaNH-4!&amp;mimetype=PDF" title="CNKI AI阅读">
+                                                    <i></i>
+                                                    <b>CNKI AI阅读</b>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="seq">
+                                                <input class="cbItem" type="checkbox" data-cur="1" name="CookieName" value="Pe2nFq1PBOM11SpCErZ-LwM1UHjV0uMR_icN4IXwgichMhCjcDjVGFuDlqU6PwTIH_6g-zIXzay8fE6_dzZeMonDa1x0Roidi_RcpyaNH-4!" onclick="$(this).filenameClick()">12</input>
+                                            </td>
+                                            <td class="name">
+                                                <a class="fz14" target='_blank' href="https://kns.cnki.net/kcms2/article/abstract?v=_JlElU3EDUolLYZKUffkx-ZPuRPo4OYrMe85o7NRfUa-lgSc5-YfFwYnws_ZHmRqvrI2G1skW7HxRJxOTSt0BDDVx0W9TJFx13mjChYrl1pRhNc4SXv-UGA18rEoGMseU77Q2z5MIpq6ncT7z91Gp29pW7Ro5y8TrdR-5TNivJ1e_OPkXlcP8g==&amp;uniplatform=NZKPT&amp;language=CHS">
+                                                    创新项目驱动的<font color='red'>Java</font>
+                                                    程序设计课程教学改革——以YY聊天室项目开发为例
+                                                </a>
+                                                <i class="freeIdent is-hide" title="Free" style="display: none;">免费</i>
+                                                <!--                <p class="name-mt" th:if="${!#strings.isEmpty(article.getMetadata().get('MTTI'))}" th:utext="#{Translate}+${article.getMetadata().get('MTTI')}"> </p>-->
+                                            </td>
+                                            <td class='author'>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUolLYZKUffkx1lOD7D6Krex4YamvrPWLGVLx3M3xPk76Fg8LLWn0EWz7koJnAOaf8576Cb0npbIr4FuLMMbSN5jsg76BmwlgCzi-gTX36f5pEIICPKCdaHP&amp;uniplatform=NZKPT&amp;language=CHS">彭东海</a>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUolLYZKUffkx1lOD7D6KrexoTpCXGvTjBxrfE3RbynTcnL4bLi90AK3VXgAKA6yIEI0SPyDXIgaX1TV_xkmLfzvJqVvBpAkITgnOEv0y7JkPNEytEUqtRaO&amp;uniplatform=NZKPT&amp;language=CHS">余焕杰</a>
+                                            </td>
+                                            <td class="source">
+                                                <!-- 会议 表名是 IPFDTEMP 或者 IPFDPREP 的跳转knavi不加链接 -->
+                                                <p>
+                                                    <a target="_blank" href="https://navi.cnki.net/knavi/detail?p=LajMYrylUhCt4JxIex7TZmHlzlICM-ORgs1RcDuFCB1JC4hT5qEvgyWuyEQ7pt_Xar3MBuP1EOL-XqtnGar40VSM-Ra0zgS0Woe2ZXl5xPw=&amp;uniplatform=NZKPT">计算机教育</a>
+                                                </p>
+                                            </td>
+                                            <td class="date">2026-02-10</td>
+                                            <td class="data">
+                                                <span>期刊</span>
+                                            </td>
+                                            <td class="quote"></td>
+                                            <td class="download">
+                                                <div>
+                                                    <a class="downloadCnt" href='javascript:void(0);'>82</a>
+                                                </div>
+                                            </td>
+                                            <td class="operat">
+                                                <a href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvjMKNSQwBIl4wRdJzL0QEWzXcAnP8r1CXQr3sOk9lHqSoEP2kVsVjFzPn%2Bs8BxU8wUITXuiDU9fLyEwzEpjPeVsYz7hIz%2Bm4gioz%2Fd0uFLWAlsQo%2BpRvK7ckfm79OSQVfSBnBa%2BGi6z13JPvtSv3a9ygQ3rcCWK8v00%2FaZoGrk3nSS5U72D%2Fyg62EDN7u2pXoVDV2Q7p6qvSR%2FlZ05PVP%2FwwfYdxjGOeoWVZl7YToWNbdygFAZVSLIHG9BPLv2JAig%3D%3D" target="_blank" class="downloadlink icon-notlogged" title="下载">
+                                                    <i></i>
+                                                    <b>下载</b>
+                                                </a>
+                                                <a class="icon-html" href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvjMKNSQwBIl4wRdJzL0QEWzXcAnP8r1CXQr3sOk9lHqSoEP2kVsVjFzPn%2Bs8BxU8wVuAnZuDcFab45b5lwzUpVCKYUMOo8J8xduABzFUNW8cwchwR2FN4KCUBRwOPEA0KFoI06JeZj3AHASLOphhm2oAnR5FO8BkeNJ%2BjSDXO3jzq4Qi89k7RhHs%2BZ2T51F%2FPxvP79oUZt0HUmiOZ3tL%2B5y5u3ESXQ9C%2F8LAvjgHQOmYU2Gb4qyzvuwRCY426zL6aQ%3D%3D" target='_blank' title="HTML阅读">
+                                                    <i></i>
+                                                    HTML阅读
+                                                </a>
+                                                <a class="icon-collect" title="收藏" data-dbname="CJFQ" data-resource="JOURNAL" data-filename="JYJS202602029">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-quote" title="引用" href="javascript:void(0)">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-airead" target="_blank" href="https://ai.cnki.net/study?cid=Pe2nFq1PBOM11SpCErZ-LwM1UHjV0uMR_icN4IXwgichMhCjcDjVGFuDlqU6PwTIH_6g-zIXzay8fE6_dzZeMonDa1x0Roidi_RcpyaNH-4!&amp;mimetype=XML" title="CNKI AI阅读">
+                                                    <i></i>
+                                                    <b>CNKI AI阅读</b>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="seq">
+                                                <input class="cbItem" type="checkbox" data-cur="1" name="CookieName" value="Pe2nFq1PBOM11SpCErZ-LwM1UHjV0uMR_icN4IXwgicP6ecmRW2-pE8Ujfd4LOmvRHz65dHNEoCmS6J_7o8Kj4nDa1x0Roidi_RcpyaNH-4!" onclick="$(this).filenameClick()">13</input>
+                                            </td>
+                                            <td class="name">
+                                                <a class="fz14" target='_blank' href="https://kns.cnki.net/kcms2/article/abstract?v=_JlElU3EDUolLYZKUffkx-ZPuRPo4OYrMe85o7NRfUaNNM6Jx2lye8HDtYNEUyVkYB9UsJP7KFcHwOjx9WbV2hZU_NzDVOk5KYS0zkT-8InK9ceDPIOnIUrrMjWH8S68XLBj0QAkK3x5UXryhW1F9fVASvnpx00Topa_HdSjSBx5GkydrbikiQ==&amp;uniplatform=NZKPT&amp;language=CHS">
+                                                    基于过程间字符串常量分析的<font color='red'>Java</font>
+                                                    注入漏洞检测方法
+                                                </a>
+                                                <i class="freeIdent is-hide" title="Free" style="display: none;">免费</i>
+                                                <!--                <p class="name-mt" th:if="${!#strings.isEmpty(article.getMetadata().get('MTTI'))}" th:utext="#{Translate}+${article.getMetadata().get('MTTI')}"> </p>-->
+                                            </td>
+                                            <td class='author'>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUolLYZKUffkx1lOD7D6KrexSoxVGWWVbqpVMaRmC6Hce8qmgXRdeCTeRidAVeu_SDvKVdOZyrtWYewK7SQvGMWdVJkNBwvvjMIdw-ILPDktwg==&amp;uniplatform=NZKPT&amp;language=CHS">许朴</a>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUolLYZKUffkx1lOD7D6KrexW0CkBY-H3Hq5yFedTVvQr0U4Sf37yGkNmV06vsbRVOoh33frkh9htL-hXmxlR9lGGGE4YfUddQoJ2wnbgc5MJFZSIrtKdr15&amp;uniplatform=NZKPT&amp;language=CHS">孙心怡</a>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUolLYZKUffkx1lOD7D6KrexSoxVGWWVbqoNw4fwh0BBakfS9f6dJlNeKj69CGxTVb8R8QE8OGAvbSqVHlciqZKbgVoMVGFAvkAo-TJstq23_K3pHI0MjGql&amp;uniplatform=NZKPT&amp;language=CHS">朱永根</a>
+                                            </td>
+                                            <td class="source">
+                                                <!-- 会议 表名是 IPFDTEMP 或者 IPFDPREP 的跳转knavi不加链接 -->
+                                                <p>
+                                                    <a target="_blank" href="https://navi.cnki.net/knavi/detail?p=LajMYrylUhCt4JxIex7TZmHlzlICM-ORgs1RcDuFCB1JC4hT5qEvgyWuyEQ7pt_XViTtFk3Pj_YNN3JuHnYmOyQ7etCtPgMuVzUHhAnfc8E=&amp;uniplatform=NZKPT">信息网络安全</a>
+                                                </p>
+                                            </td>
+                                            <td class="date">2026-02-10</td>
+                                            <td class="data">
+                                                <span>期刊</span>
+                                            </td>
+                                            <td class="quote"></td>
+                                            <td class="download">
+                                                <div>
+                                                    <a class="downloadCnt" href='javascript:void(0);'>13</a>
+                                                </div>
+                                            </td>
+                                            <td class="operat">
+                                                <a href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvjMKNSQwBIl4wRdJzL0QEWzXcAnP8r1CXQr3sOk9lHqSwFWf3ZdT3HkMQon%2FRMAEPD1HIGhsLI3uDPbkjMnDEfAYz7hIz%2Bm4gioz%2Fd0uFLWAlsQo%2BpRvK7ckfm79OSQVfSBnBa%2BGi6z13JPvtSv3a9ygQ3rcCWK8v00%2FaZoGrk3nSS5U72D%2Fyg62EDN7u2pXoVDV2Q7p6qvSR%2FlZ05PVP%2FwwfYdxjGOeoWVZl7YToWNbdygFAZVSLIHG9BPLv2JAig%3D%3D" target="_blank" class="downloadlink icon-notlogged" title="下载">
+                                                    <i></i>
+                                                    <b>下载</b>
+                                                </a>
+                                                <a class="icon-html" href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvjMKNSQwBIl4wRdJzL0QEWzXcAnP8r1CXQr3sOk9lHqSwFWf3ZdT3HkMQon%2FRMAEPBRB2K9DGVtYum%2BQiNpLLUaKYUMOo8J8xduABzFUNW8cwchwR2FN4KCUBRwOPEA0KFoI06JeZj3AHASLOphhm2oAnR5FO8BkeNJ%2BjSDXO3jzq4Qi89k7RhHs%2BZ2T51F%2FPxvP79oUZt0HUmiOZ3tL%2B5y5u3ESXQ9C%2F8LAvjgHQOmYU2Gb4qyzvuwRCY426zL6aQ%3D%3D" target='_blank' title="HTML阅读">
+                                                    <i></i>
+                                                    HTML阅读
+                                                </a>
+                                                <a class="icon-collect" title="收藏" data-dbname="CJFQ" data-resource="JOURNAL" data-filename="XXAQ202602010">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-quote" title="引用" href="javascript:void(0)">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-airead" target="_blank" href="https://ai.cnki.net/study?cid=Pe2nFq1PBOM11SpCErZ-LwM1UHjV0uMR_icN4IXwgicP6ecmRW2-pE8Ujfd4LOmvRHz65dHNEoCmS6J_7o8Kj4nDa1x0Roidi_RcpyaNH-4!&amp;mimetype=XML" title="CNKI AI阅读">
+                                                    <i></i>
+                                                    <b>CNKI AI阅读</b>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="seq">
+                                                <input class="cbItem" type="checkbox" data-cur="1" name="CookieName" value="Pe2nFq1PBOM11SpCErZ-LwM1UHjV0uMR_icN4IXwgichpBMFOdJwpax5ooa0lpRImEUy0AuT5NwRFs0V-2QZW4nDa1x0Roidi_RcpyaNH-4!" onclick="$(this).filenameClick()">14</input>
+                                            </td>
+                                            <td class="name">
+                                                <a class="fz14" target='_blank' href="https://kns.cnki.net/kcms2/article/abstract?v=_JlElU3EDUo8LJY7_6-v22UIGGfB4pDE7weJp6THbdwTN8r7fzhnGVjdvdcRCFYbBMRbL9IofwprXHP0K57mzKGKJ6a-iIOa5WVoDCjXK0qvy8c9EqW51Zh7Hm5djF7WuPva6kjoqEiefdRMlSAKBNmh3SM5FmNZ5I7P0-zEfg_I-Fd4km4QDQ==&amp;uniplatform=NZKPT&amp;language=CHS">
+                                                    浅析基于OBE理念线上线下融合教学模式的优势——以<font color='red'>Java</font>
+                                                    程序设计课程为例
+                                                </a>
+                                                <i class="freeIdent is-hide" title="Free" style="display: none;">免费</i>
+                                                <!--                <p class="name-mt" th:if="${!#strings.isEmpty(article.getMetadata().get('MTTI'))}" th:utext="#{Translate}+${article.getMetadata().get('MTTI')}"> </p>-->
+                                            </td>
+                                            <td class='author'>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUo8LJY7_6-v26m2OBKERO9KEMV6TDPVEIEnuFJmNa_hIHmiB-lQbl4-mtJUxAsJVr_OfZ1Bhsuq-TCcrab1CrjNE0g20Ct2ar55f8ueWSKkeKyW1bSZAjlC&amp;uniplatform=NZKPT&amp;language=CHS">韦海清</a>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUo8LJY7_6-v26m2OBKERO9KdwDwtty_bm55vZz0OZnKMVNzonzyQjQAuV6sJ_RCxiSvFi3Ydiavt537jDgYX-lDa1j0Tj_lxOkqnx_IHvRmk5AcuVWzLHRY&amp;uniplatform=NZKPT&amp;language=CHS">朱家全</a>
+                                            </td>
+                                            <td class="source">
+                                                <!-- 会议 表名是 IPFDTEMP 或者 IPFDPREP 的跳转knavi不加链接 -->
+                                                <p>
+                                                    <a target="_blank" href="https://navi.cnki.net/knavi/detail?p=LajMYrylUhCXoSjpF3W9rst6ZUaxDCixbnWvET0bAUHvIp2Puerp1bJIn8kSAOkTWxetQFT236sRIEFnAX_0jwRXLELcYVSkWHKup6j2Jy0=&amp;uniplatform=NZKPT">家电维修</a>
+                                                </p>
+                                            </td>
+                                            <td class="date">2026-02-05</td>
+                                            <td class="data">
+                                                <span>期刊</span>
+                                            </td>
+                                            <td class="quote"></td>
+                                            <td class="download">
+                                                <div>
+                                                    <a class="downloadCnt" href='javascript:void(0);'>8</a>
+                                                </div>
+                                            </td>
+                                            <td class="operat">
+                                                <a href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvjMKNSQwBIl4wRdJzL0QEWzXcAnP8r1CXQr3sOk9lHqSyA5CqhE7GVIhi9N9qiC%2ByGT1JmpeIVG4KRRyptPlCrsYz7hIz%2Bm4gioz%2Fd0uFLWAlsQo%2BpRvK7ckfm79OSQVfSBnBa%2BGi6z13JPvtSv3a9ygQ3rcCWK8v00%2FaZoGrk3nSS5U72D%2Fyg62EDN7u2pXoaapFXDsypXAH0AlGPceIbIwfYdxjGOeoWVZl7YToWNbdygFAZVSLIHG9BPLv2JAig%3D%3D" target="_blank" class="downloadlink icon-notlogged" title="下载">
+                                                    <i></i>
+                                                    <b>下载</b>
+                                                </a>
+                                                <a class="icon-html" href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvjMKNSQwBIl4wRdJzL0QEWzXcAnP8r1CXQr3sOk9lHqSyA5CqhE7GVIhi9N9qiC%2ByAsBnPgsXM9%2BtdCOgFPebXuKYUMOo8J8xduABzFUNW8cwchwR2FN4KCUBRwOPEA0KFoI06JeZj3AHASLOphhm2oAnR5FO8BkeNJ%2BjSDXO3jzq4Qi89k7RhHs%2BZ2T51F%2FP2kuKkTZF0YaFFqIUAZ68t%2B5u3ESXQ9C%2F8LAvjgHQOmYU2Gb4qyzvuwRCY426zL6aQ%3D%3D" target='_blank' title="HTML阅读">
+                                                    <i></i>
+                                                    HTML阅读
+                                                </a>
+                                                <a class="icon-collect" title="收藏" data-dbname="CJFQ" data-resource="JOURNAL" data-filename="JDWX202602026">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-quote" title="引用" href="javascript:void(0)">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-airead" target="_blank" href="https://ai.cnki.net/study?cid=Pe2nFq1PBOM11SpCErZ-LwM1UHjV0uMR_icN4IXwgichpBMFOdJwpax5ooa0lpRImEUy0AuT5NwRFs0V-2QZW4nDa1x0Roidi_RcpyaNH-4!&amp;mimetype=XML" title="CNKI AI阅读">
+                                                    <i></i>
+                                                    <b>CNKI AI阅读</b>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="seq">
+                                                <input class="cbItem" type="checkbox" data-cur="1" name="CookieName" value="Pe2nFq1PBOM11SpCErZ-LwM1UHjV0uMR_icN4IXwgieZG6z6n0q5iaFj5oSpxHMF3lbtlDv6NUhsPrklNqqfuInDa1x0Roidi_RcpyaNH-4!" onclick="$(this).filenameClick()">15</input>
+                                            </td>
+                                            <td class="name">
+                                                <a class="fz14" target='_blank' href="https://kns.cnki.net/kcms2/article/abstract?v=_JlElU3EDUoqjKbuuEtqvwxI57KzJXCgMemhekLZCrxNTxc_suOpdWmHzKHSnSaf5J2JIHzkJjo8KDlZRnDteHPCUd2AvPQkAAe56QSdUTQwC2UxUyD30KR2ExPrp9R5UEzkdIkVzTz7sXrbbIIlWqU62XcQgs7JendpYpRvQHifzGzY2BNF6w==&amp;uniplatform=NZKPT&amp;language=CHS">
+                                                    生成式人工智能赋能<font color='red'>Java</font>
+                                                    语言程序设计的生成性教学实践
+                                                </a>
+                                                <i class="freeIdent is-hide" title="Free" style="display: none;">免费</i>
+                                                <!--                <p class="name-mt" th:if="${!#strings.isEmpty(article.getMetadata().get('MTTI'))}" th:utext="#{Translate}+${article.getMetadata().get('MTTI')}"> </p>-->
+                                            </td>
+                                            <td class='author'>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUo8LJY7_6-v26m2OBKERO9KHEtSYivChhG_8XIp3xw_M5iodyfMoc54W7i7m-gnnc85FtQ-QXnBbtn6f1ADmCozf1kLF2LrIG61iOwuZzlXtw==&amp;uniplatform=NZKPT&amp;language=CHS">李琬</a>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUo8LJY7_6-v26m2OBKERO9KJa3L5mAxB-l_zp7HeT49N1ZQj3zNXDBsBaDuHUFAXYUvxQ5HcKXJLSNIAEyQlNigSUqoRPy9BRjHIUG7sk0P7_Q2jGxIRKbr&amp;uniplatform=NZKPT&amp;language=CHS">吕俊杰</a>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUo8LJY7_6-v26m2OBKERO9KR8mRbrKvitrBpzCLR_dYGmZNrqpG6C2ucKpde-5iHmY2mXkFf32QCT7YSjCaK32CLq_lTa7yWTNwuvYnthk7Bg==&amp;uniplatform=NZKPT&amp;language=CHS">王理</a>
+                                            </td>
+                                            <td class="source">
+                                                <!-- 会议 表名是 IPFDTEMP 或者 IPFDPREP 的跳转knavi不加链接 -->
+                                                <p>
+                                                    <a target="_blank" href="https://navi.cnki.net/knavi/detail?p=LajMYrylUhBlDEjaCsHD1vvWCz4P926OPxxCar4cLix3n1_wNG4zauBXTy-BFGqNNA2fQQJQsgLV5kxcjWwcPTwOeQ9CMBukkAiXs7sSYPo=&amp;uniplatform=NZKPT">科教文汇</a>
+                                                </p>
+                                            </td>
+                                            <td class="date">2026-02-04</td>
+                                            <td class="data">
+                                                <span>期刊</span>
+                                            </td>
+                                            <td class="quote"></td>
+                                            <td class="download">
+                                                <div>
+                                                    <a class="downloadCnt" href='javascript:void(0);'>177</a>
+                                                </div>
+                                            </td>
+                                            <td class="operat">
+                                                <a href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvjMKNSQwBIl4wRdJzL0QEWzXcAnP8r1CXQr3sOk9lHqSnAo0QCRBaksVa8K82mYcFSslEBfnx8LltRp1NJ9jAjgYz7hIz%2Bm4gioz%2Fd0uFLWAlsQo%2BpRvK7ckfm79OSQVfSBnBa%2BGi6z13JPvtSv3a9ygQ3rcCWK8v00%2FaZoGrk3nSS5U72D%2Fyg62EDN7u2pXoVqekQGWsqFA2PmGJ3hZ6qEwfYdxjGOeoWVZl7YToWNbdygFAZVSLIHG9BPLv2JAig%3D%3D" target="_blank" class="downloadlink icon-notlogged" title="下载">
+                                                    <i></i>
+                                                    <b>下载</b>
+                                                </a>
+                                                <a class="icon-html" href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvjMKNSQwBIl4wRdJzL0QEWzXcAnP8r1CXQr3sOk9lHqSnAo0QCRBaksVa8K82mYcFaVHsxuA2REfwen1AvQVRy%2BKYUMOo8J8xduABzFUNW8cwchwR2FN4KCUBRwOPEA0KFoI06JeZj3AHASLOphhm2oAnR5FO8BkeNJ%2BjSDXO3jzq4Qi89k7RhHs%2BZ2T51F%2FP1xb3yKxkbgk%2FSgq1FXzK8i5u3ESXQ9C%2F8LAvjgHQOmYU2Gb4qyzvuwRCY426zL6aQ%3D%3D" target='_blank' title="HTML阅读">
+                                                    <i></i>
+                                                    HTML阅读
+                                                </a>
+                                                <a class="icon-collect" title="收藏" data-dbname="CJFQ" data-resource="JOURNAL" data-filename="KJWH202603020">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-quote" title="引用" href="javascript:void(0)">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-airead" target="_blank" href="https://ai.cnki.net/study?cid=Pe2nFq1PBOM11SpCErZ-LwM1UHjV0uMR_icN4IXwgieZG6z6n0q5iaFj5oSpxHMF3lbtlDv6NUhsPrklNqqfuInDa1x0Roidi_RcpyaNH-4!&amp;mimetype=XML" title="CNKI AI阅读">
+                                                    <i></i>
+                                                    <b>CNKI AI阅读</b>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="seq">
+                                                <input class="cbItem" type="checkbox" data-cur="1" name="CookieName" value="Pe2nFq1PBOM11SpCErZ-LwM1UHjV0uMR_icN4IXwgierxH9I6jtCoTYMlrFfrKiI-xaPsirt8jBzmK2LTdzJKonDa1x0Roidi_RcpyaNH-4!" onclick="$(this).filenameClick()">16</input>
+                                            </td>
+                                            <td class="name">
+                                                <a class="fz14" target='_blank' href="https://kns.cnki.net/kcms2/article/abstract?v=_JlElU3EDUoqjKbuuEtqvwxI57KzJXCgMemhekLZCryVUbnre-NNs23fAwYsKSmmLydeZxG_9awmK2x6R81ZWWmeSM53_le5FxJe94mVdWsARHRIFVL0-jlrA-UzTXDus7SDYnOFSWmqY9RbWlmeJ79RPTxzc_lAA1JBI7MHxn8qRKn0qovbVw==&amp;uniplatform=NZKPT&amp;language=CHS">
+                                                    AI时代<font color='red'>Java</font>
+                                                    程序设计课程建设探索
+                                                </a>
+                                                <i class="freeIdent is-hide" title="Free" style="display: none;">免费</i>
+                                                <!--                <p class="name-mt" th:if="${!#strings.isEmpty(article.getMetadata().get('MTTI'))}" th:utext="#{Translate}+${article.getMetadata().get('MTTI')}"> </p>-->
+                                            </td>
+                                            <td class='author'>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUoqjKbuuEtqvwFGNKDmyZrlzaaFYOECaCG3djsLaXF4cq5246VnPsyXhmuhrcTeTvNqxCPo9aQeIdA9Q2n_49zXj8K5-cvcaczEFlTjBbQCHM5h0L6o56NS&amp;uniplatform=NZKPT&amp;language=CHS">符策锐</a>
+                                            </td>
+                                            <td class="source">
+                                                <!-- 会议 表名是 IPFDTEMP 或者 IPFDPREP 的跳转knavi不加链接 -->
+                                                <p>
+                                                    <a target="_blank" href="https://navi.cnki.net/knavi/detail?p=LajMYrylUhBlDEjaCsHD1vvWCz4P926OPxxCar4cLix3n1_wNG4zauBXTy-BFGqNxY39GsO7-9bPahVRb-WCsbvvAW1nMvNDbrgAD8ChTO0=&amp;uniplatform=NZKPT">现代职业教育</a>
+                                                </p>
+                                            </td>
+                                            <td class="date">2026-02-03</td>
+                                            <td class="data">
+                                                <span>期刊</span>
+                                            </td>
+                                            <td class="quote"></td>
+                                            <td class="download">
+                                                <div>
+                                                    <a class="downloadCnt" href='javascript:void(0);'>90</a>
+                                                </div>
+                                            </td>
+                                            <td class="operat">
+                                                <a href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvjMKNSQwBIl4wRdJzL0QEWzXcAnP8r1CXQr3sOk9lHqSDQ0HUZhGF1Iezuwqp0Hfs9YaLWgDYZvestTsJBF2sn0Yz7hIz%2Bm4gioz%2Fd0uFLWAlsQo%2BpRvK7ckfm79OSQVfSBnBa%2BGi6z13JPvtSv3a9ygQ3rcCWK8v00%2FaZoGrk3nSS5U72D%2Fyg62EDN7u2pXoVqekQGWsqFA2PmGJ3hZ6qEwfYdxjGOeoWVZl7YToWNbdygFAZVSLIHG9BPLv2JAig%3D%3D" target="_blank" class="downloadlink icon-notlogged" title="下载">
+                                                    <i></i>
+                                                    <b>下载</b>
+                                                </a>
+                                                <a class="icon-html" href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvjMKNSQwBIl4wRdJzL0QEWzXcAnP8r1CXQr3sOk9lHqSDQ0HUZhGF1Iezuwqp0Hfs2DB4TY6SWrPgW4F12qwBruKYUMOo8J8xduABzFUNW8cwchwR2FN4KCUBRwOPEA0KFoI06JeZj3AHASLOphhm2oAnR5FO8BkeNJ%2BjSDXO3jzq4Qi89k7RhHs%2BZ2T51F%2FP1xb3yKxkbgk%2FSgq1FXzK8i5u3ESXQ9C%2F8LAvjgHQOmYU2Gb4qyzvuwRCY426zL6aQ%3D%3D" target='_blank' title="HTML阅读">
+                                                    <i></i>
+                                                    HTML阅读
+                                                </a>
+                                                <a class="icon-collect" title="收藏" data-dbname="CJFQ" data-resource="JOURNAL" data-filename="XDZJ202604031">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-quote" title="引用" href="javascript:void(0)">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-airead" target="_blank" href="https://ai.cnki.net/study?cid=Pe2nFq1PBOM11SpCErZ-LwM1UHjV0uMR_icN4IXwgierxH9I6jtCoTYMlrFfrKiI-xaPsirt8jBzmK2LTdzJKonDa1x0Roidi_RcpyaNH-4!&amp;mimetype=XML" title="CNKI AI阅读">
+                                                    <i></i>
+                                                    <b>CNKI AI阅读</b>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="seq">
+                                                <input class="cbItem" type="checkbox" data-cur="1" name="CookieName" value="Pe2nFq1PBOM11SpCErZ-LwM1UHjV0uMR_icN4IXwgiccbz42WvAZT6j-dqa8XNc5c97gcaUyQhd7bPWhhMZeUonDa1x0Roidi_RcpyaNH-4!" onclick="$(this).filenameClick()">17</input>
+                                            </td>
+                                            <td class="name">
+                                                <a class="fz14" target='_blank' href="https://kns.cnki.net/kcms2/article/abstract?v=_JlElU3EDUqlf0CU1INHdjmmwdHwYpKgnYiuVlLsGiE5UpzFcMyJ22ahRJp9P79SEveWsuvvrIM4Oh9u4UXbKqANSHdB2VS79zcPiLA35E_1XY81DlPVxdW7wRbTlo9NeDX7Ozet88q20wHSobXOeXbIxOYKTkoLtHtEblwdW6XC6Qm-taaMhw==&amp;uniplatform=NZKPT&amp;language=CHS">
+                                                    CDIO-OBE理念下<font color='red'>Java</font>
+                                                    面向对象程序设计课程项目驱动教学改革研究
+                                                </a>
+                                                <i class="freeIdent is-hide" title="Free" style="display: none;">免费</i>
+                                                <!--                <p class="name-mt" th:if="${!#strings.isEmpty(article.getMetadata().get('MTTI'))}" th:utext="#{Translate}+${article.getMetadata().get('MTTI')}"> </p>-->
+                                            </td>
+                                            <td class='author'>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUqlf0CU1INHdvYguxBnyiognO2t3GpnU07p0TRrgKCBiS09H1JJoD4jUucKk-m7_hApC3p3GEqaT2ROXOOzFAsXjfVrd-IW02CmtJFljnCoiNAtlv7564IQ&amp;uniplatform=NZKPT&amp;language=CHS">胡桃英</a>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUqlf0CU1INHdvYguxBnyiogCVhQE55X74z46OhuthqimHqC3srybFbWJQKy0iVfy3HsnEtA06zrW5H3kk0mwtxqVmFpH4a6vQ82w0XPeXCYGw==&amp;uniplatform=NZKPT&amp;language=CHS">甘丽</a>
+                                            </td>
+                                            <td class="source">
+                                                <!-- 会议 表名是 IPFDTEMP 或者 IPFDPREP 的跳转knavi不加链接 -->
+                                                <p>
+                                                    <a target="_blank" href="https://navi.cnki.net/knavi/detail?p=LajMYrylUhAMWKWkz4EWJZm6jJXMGx-dodFvtYB0lVtcrDfEypxV8qiigbJVjCwqBLfxg6ZUikyzwKdAyl4cbSN_1vt_EMVQ85aiqSs2uIY=&amp;uniplatform=NZKPT">太原城市职业技术学院学报</a>
+                                                </p>
+                                            </td>
+                                            <td class="date">2026-01-28</td>
+                                            <td class="data">
+                                                <span>期刊</span>
+                                            </td>
+                                            <td class="quote"></td>
+                                            <td class="download"></td>
+                                            <td class="operat">
+                                                <a href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvjMKNSQwBIl4wRdJzL0QEWzXcAnP8r1CXQr3sOk9lHqSpAcVvC%2Fyz6eq9Xa%2BUgSN9ezJU9KI1bkf6ycUMrRoY6EYz7hIz%2Bm4gioz%2Fd0uFLWAlsQo%2BpRvK7ckfm79OSQVfSBnBa%2BGi6z13JPvtSv3a9ygQ3rcCWK8v00%2FaZoGrk3nSS5U72D%2Fyg62EDN7u2pXod1MyZmfEo%2Ba%2B4ohAJg5crgwfYdxjGOeoWVZl7YToWNbdygFAZVSLIHG9BPLv2JAig%3D%3D" target="_blank" class="downloadlink icon-notlogged" title="下载">
+                                                    <i></i>
+                                                    <b>下载</b>
+                                                </a>
+                                                <a class="icon-html" href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvjMKNSQwBIl4wRdJzL0QEWzXcAnP8r1CXQr3sOk9lHqSpAcVvC%2Fyz6eq9Xa%2BUgSN9REPHWyPX2rD8LCBP%2FySLXOKYUMOo8J8xduABzFUNW8cwchwR2FN4KCUBRwOPEA0KFoI06JeZj3AHASLOphhm2oAnR5FO8BkeNJ%2BjSDXO3jzq4Qi89k7RhHs%2BZ2T51F%2FP%2FsqWkOLVL13v17fwvXt8Sq5u3ESXQ9C%2F8LAvjgHQOmYU2Gb4qyzvuwRCY426zL6aQ%3D%3D" target='_blank' title="HTML阅读">
+                                                    <i></i>
+                                                    HTML阅读
+                                                </a>
+                                                <a class="icon-collect" title="收藏" data-dbname="CJFQ" data-resource="JOURNAL" data-filename="CSZY202601025">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-quote" title="引用" href="javascript:void(0)">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-airead" target="_blank" href="https://ai.cnki.net/study?cid=Pe2nFq1PBOM11SpCErZ-LwM1UHjV0uMR_icN4IXwgiccbz42WvAZT6j-dqa8XNc5c97gcaUyQhd7bPWhhMZeUonDa1x0Roidi_RcpyaNH-4!&amp;mimetype=XML" title="CNKI AI阅读">
+                                                    <i></i>
+                                                    <b>CNKI AI阅读</b>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="seq">
+                                                <input class="cbItem" type="checkbox" data-cur="1" name="CookieName" value="Pe2nFq1PBOM11SpCErZ-LwM1UHjV0uMR_icN4IXwgif43yxD8T5PfQ2jLljIMrSjS9CSRcNDCwA9nXiyTpM_lSuvxLHoq_16S_0IlLn6ZVV3KAUBlVIsgcb0E8u_YkCK" onclick="$(this).filenameClick()">18</input>
+                                            </td>
+                                            <td class="name">
+                                                <a class="fz14" target='_blank' href="https://kns.cnki.net/kcms2/article/abstract?v=_JlElU3EDUqlf0CU1INHdjmmwdHwYpKgnYiuVlLsGiFfMUawSC9MCEGXgcjR-VYMHlrnHVkxKJwgEaR05Pej5hTKZpyba4GJt1xUtLNRtvNfQ-MKD5vPVC-iwvkUK_CF0Cf9p114tAbZBSqA0QcvrvgMd7YbnuVkWTbnXFwd5nL2s2vlsPcNgQ==&amp;uniplatform=NZKPT&amp;language=CHS">基于B/S架构的资产管理系统设计与实现方法</a>
+                                                <i class="freeIdent is-hide" title="Free" style="display: none;">免费</i>
+                                                <!--                <p class="name-mt" th:if="${!#strings.isEmpty(article.getMetadata().get('MTTI'))}" th:utext="#{Translate}+${article.getMetadata().get('MTTI')}"> </p>-->
+                                            </td>
+                                            <td class='author'>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUqlf0CU1INHdvYguxBnyiogSGOQtPUDo2nke9vO4PKcj2ZqEeXP67iLVuHgOzK2AqWyl47ST26IJ-LM1WGWMbLDQhhJ6ocoLnJPA-zalgzi_g==&amp;uniplatform=NZKPT&amp;language=CHS">张媛</a>
+                                            </td>
+                                            <td class="source">
+                                                <!-- 会议 表名是 IPFDTEMP 或者 IPFDPREP 的跳转knavi不加链接 -->
+                                                <p>
+                                                    <a target="_blank" href="https://navi.cnki.net/knavi/detail?p=LajMYrylUhAMWKWkz4EWJZm6jJXMGx-dodFvtYB0lVtcrDfEypxV8qiigbJVjCwqQhK-iORXkjwvywpRm4T_TxVR2tSfeNJe3-Qr-Mnoxao=&amp;uniplatform=NZKPT">电脑编程技巧与维护</a>
+                                                </p>
+                                            </td>
+                                            <td class="date">2026-01-28</td>
+                                            <td class="data">
+                                                <span>期刊</span>
+                                            </td>
+                                            <td class="quote"></td>
+                                            <td class="download">
+                                                <div>
+                                                    <a class="downloadCnt" href='javascript:void(0);'>453</a>
+                                                </div>
+                                            </td>
+                                            <td class="operat">
+                                                <a href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvsPMJcfwHgIZAnUyOJG6Kdp%2FBATd6cHlCPC9fmWrw2DGQ%2BP6T7iNPwwu43JeEP39G8TptE0r%2F9W9o7CqJe8oJAV7b5mY%2FmsIpB5E%2FKF94iQVtRGRF3wJSTnwmOEEZ8vwAlK57xT%2B8LhM%2BfEqYWvBGm0igmLMld3nSvbU4a5%2BOkNaUlSU0HSLnl9m7MwOtW%2FIkww%2B0nbbvUUhiXrQQkl0Xq5lgv7q8C%2BP7FPVW3hwYPcqveGzrp%2B41EH7caBaJ8FVkg%3D%3D" target="_blank" class="downloadlink icon-notlogged" title="下载">
+                                                    <i></i>
+                                                    <b>下载</b>
+                                                </a>
+                                                <a class="icon-html" href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvsPMJcfwHgIZAnUyOJG6Kdp%2FBATd6cHlCPC9fmWrw2DGQ%2BP6T7iNPwwu43JeEP39G76J4DOULRFGeDaG6ixj%2BUGL6pUY4deTV2VvozAOFIpRZPJZEQefXW1RVS3a1v8jK%2F1BfoaD1y1Qo7XRFd7QjHpuNlDuxMvlZu263io%2FYiDKaul1dsBYtTi0d7iCbJHlGYyKvnL9EfWLfjIBXlSHFI0rKA9%2BATVe9d6oA5YStNZQJ8HpDE5hTIhHw8ygXn%2Ftyw%3D%3D" target='_blank' title="HTML阅读">
+                                                    <i></i>
+                                                    HTML阅读
+                                                </a>
+                                                <a class="icon-collect" title="收藏" data-dbname="CJFQ" data-resource="JOURNAL" data-filename="DNBC202601023">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-quote" title="引用" href="javascript:void(0)">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-airead" target="_blank" href="https://ai.cnki.net/study?cid=Pe2nFq1PBOM11SpCErZ-LwM1UHjV0uMR_icN4IXwgif43yxD8T5PfQ2jLljIMrSjS9CSRcNDCwA9nXiyTpM_lSuvxLHoq_16S_0IlLn6ZVV3KAUBlVIsgcb0E8u_YkCK&amp;mimetype=XML" title="CNKI AI阅读">
+                                                    <i></i>
+                                                    <b>CNKI AI阅读</b>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="seq">
+                                                <input class="cbItem" type="checkbox" data-cur="1" name="CookieName" value="Pe2nFq1PBOM11SpCErZ-LwM1UHjV0uMR_icN4IXwgifSzN4T7edymOJqsDkk2dYhA5uXH6wZygSwlKvDN3tve4nDa1x0Roidi_RcpyaNH-4!" onclick="$(this).filenameClick()">19</input>
+                                            </td>
+                                            <td class="name">
+                                                <a class="fz14" target='_blank' href="https://kns.cnki.net/kcms2/article/abstract?v=_JlElU3EDUrPm1ev-RjHKEfYRgSMmgf6Az3-6UVIsIXBrvtQVy3trARxIikIxo-2b_bgTfQS1-GE_leK6KrjeDas6vJh7-oNekkPjaeEm92iTgeLtUbkCqJ-zkJyiKCQeGv0_5YD8OZNx443Xuwml7XhYHykmJw7nU4UYKe_DOgO2ZAH8SUz7w==&amp;uniplatform=NZKPT&amp;language=CHS">基于HTML2PDF的校园电子签章系统研究与实现</a>
+                                                <i class="freeIdent is-hide" title="Free" style="display: none;">免费</i>
+                                                <!--                <p class="name-mt" th:if="${!#strings.isEmpty(article.getMetadata().get('MTTI'))}" th:utext="#{Translate}+${article.getMetadata().get('MTTI')}"> </p>-->
+                                            </td>
+                                            <td class='author'>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUrPm1ev-RjHKHbmdpV7p8J6gbvi0aomyPUF_w2hUcftJQIeJD3pHrcrtPO3bhCWkczW4jmCycnkJ81LLdk4zxvm2S-hInY_oJ81WwIhYkKQ3w==&amp;uniplatform=NZKPT&amp;language=CHS">赵通</a>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUrPm1ev-RjHKHbmdpV7p8J6cwMV-hh4LAs0W6rX8jJRqDdImE-sDWRTA51KGE-vALwTUEizL169X53s6fHxJn55PdiL_EzQz_Z6JusWu5LjHJ0UBJwdCs-o&amp;uniplatform=NZKPT&amp;language=CHS">曾志华</a>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUrPm1ev-RjHKHbmdpV7p8J6klk0cFp64DIQZ_wntiEk5VcxQWE-3IZ6IDyBQsbqy_NewD_Aszo9nHheeGUR1k5Ep8YbSK69u9vFKl6ooq5J7g==&amp;uniplatform=NZKPT&amp;language=CHS">卢笙</a>
+                                            </td>
+                                            <td class="source">
+                                                <!-- 会议 表名是 IPFDTEMP 或者 IPFDPREP 的跳转knavi不加链接 -->
+                                                <p>
+                                                    <a target="_blank" href="https://navi.cnki.net/knavi/detail?p=LajMYrylUhADTl-9uLPIegAdinkvdQw3jqJPrlM8IbiDo-_DhYLa25nNIbrJY1VwATZKgKQ_E5h1MK4s8ZpdtoFEXkWPtYLNz-YT5XlePxA=&amp;uniplatform=NZKPT">信息技术与信息化</a>
+                                                </p>
+                                            </td>
+                                            <td class="date">2026-01-25</td>
+                                            <td class="data">
+                                                <span>期刊</span>
+                                            </td>
+                                            <td class="quote"></td>
+                                            <td class="download">
+                                                <div>
+                                                    <a class="downloadCnt" href='javascript:void(0);'>32</a>
+                                                </div>
+                                            </td>
+                                            <td class="operat">
+                                                <a href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvjMKNSQwBIl4wRdJzL0QEWzXcAnP8r1CXQr3sOk9lHqSiOpGtBLfKiFUy30XfeLdjv0%2B8yT3%2Ba%2B5IttEgd5xw5sYz7hIz%2Bm4gioz%2Fd0uFLWAlsQo%2BpRvK7ckfm79OSQVfSBnBa%2BGi6z13JPvtSv3a9ygQ3rcCWK8v00%2FaZoGrk3nSS5U72D%2Fyg62EDN7u2pXoVCcqE2VPAxYcBeD8Xz068EwfYdxjGOeoWVZl7YToWNbdygFAZVSLIHG9BPLv2JAig%3D%3D" target="_blank" class="downloadlink icon-notlogged" title="下载">
+                                                    <i></i>
+                                                    <b>下载</b>
+                                                </a>
+                                                <a class="icon-html" href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvjMKNSQwBIl4wRdJzL0QEWzXcAnP8r1CXQr3sOk9lHqSiOpGtBLfKiFUy30XfeLdjr6IOsy2fu%2FDunY1cLr%2Fxh2KYUMOo8J8xduABzFUNW8cwchwR2FN4KCUBRwOPEA0KFoI06JeZj3AHASLOphhm2oAnR5FO8BkeNJ%2BjSDXO3jzq4Qi89k7RhHs%2BZ2T51F%2FPwwX%2FDlO2%2F1cPVzUcGmIL6C5u3ESXQ9C%2F8LAvjgHQOmYU2Gb4qyzvuwRCY426zL6aQ%3D%3D" target='_blank' title="HTML阅读">
+                                                    <i></i>
+                                                    HTML阅读
+                                                </a>
+                                                <a class="icon-collect" title="收藏" data-dbname="CJFQ" data-resource="JOURNAL" data-filename="SDDZ202601012">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-quote" title="引用" href="javascript:void(0)">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-airead" target="_blank" href="https://ai.cnki.net/study?cid=Pe2nFq1PBOM11SpCErZ-LwM1UHjV0uMR_icN4IXwgifSzN4T7edymOJqsDkk2dYhA5uXH6wZygSwlKvDN3tve4nDa1x0Roidi_RcpyaNH-4!&amp;mimetype=XML" title="CNKI AI阅读">
+                                                    <i></i>
+                                                    <b>CNKI AI阅读</b>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="seq">
+                                                <input class="cbItem" type="checkbox" data-cur="1" name="CookieName" value="Pe2nFq1PBOM11SpCErZ-LwM1UHjV0uMR_icN4IXwgicgCQs5WPkMj7QqYVKPfE9_OGo9-xR84OM1dosXnLCjGyuvxLHoq_16S_0IlLn6ZVV3KAUBlVIsgcb0E8u_YkCK" onclick="$(this).filenameClick()">20</input>
+                                            </td>
+                                            <td class="name">
+                                                <a class="fz14" target='_blank' href="https://kns.cnki.net/kcms2/article/abstract?v=_JlElU3EDUrPm1ev-RjHKEfYRgSMmgf6Az3-6UVIsIUekice8pWoHVZm0bv6m9tlb-7bd6iTAFMVax8Ijf2odK8LxQMyRPa8eVgKfo7c1Mueug6SJjgY6VJX5p69yO5xS3bYDV4ZNrPUlYpdj0_pRwvZKhpfekRwWyfv0Pwm1Vm7BljoCCZ8eg==&amp;uniplatform=NZKPT&amp;language=CHS">基于联合编程的肝包虫病超声图像病灶检测识别系统设计</a>
+                                                <i class="freeIdent is-hide" title="Free" style="display: none;">免费</i>
+                                                <!--                <p class="name-mt" th:if="${!#strings.isEmpty(article.getMetadata().get('MTTI'))}" th:utext="#{Translate}+${article.getMetadata().get('MTTI')}"> </p>-->
+                                            </td>
+                                            <td class='author'>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUrPm1ev-RjHKHbmdpV7p8J6tlSCX0EIZo5zQPPoyj61XaK_qvs40VP4n7v2OGb63neyPJLqsokCWqFDzy03j5b-3no-v1PuJSj27_4pr2xaWA==&amp;uniplatform=NZKPT&amp;language=CHS">滕俊</a>
+                                                <a class="KnowledgeNetLink" target="knet" href="https://kns.cnki.net/kcms2/author/detail?v=_JlElU3EDUrPm1ev-RjHKHbmdpV7p8J6zg5nJdKHLT-Tu2B1ETX5TYGYKnlVZ_6RWm9_bQZO1EFdu3YGhzuOMDJVDbYy3exU8-7lMOBXF7VWAb8wn_V0zQRi2n1Q30W2&amp;uniplatform=NZKPT&amp;language=CHS">严传波</a>
+                                            </td>
+                                            <td class="source">
+                                                <!-- 会议 表名是 IPFDTEMP 或者 IPFDPREP 的跳转knavi不加链接 -->
+                                                <p>
+                                                    <a target="_blank" href="https://navi.cnki.net/knavi/detail?p=LajMYrylUhADTl-9uLPIegAdinkvdQw3jqJPrlM8IbiDo-_DhYLa25nNIbrJY1Vwpdpgwo8JcnGisSHD4VkMSMLR-2fwm5DpjJwyXmL2tm0=&amp;uniplatform=NZKPT">现代信息科技</a>
+                                                </p>
+                                            </td>
+                                            <td class="date">2026-01-25</td>
+                                            <td class="data">
+                                                <span>期刊</span>
+                                            </td>
+                                            <td class="quote"></td>
+                                            <td class="download">
+                                                <div>
+                                                    <a class="downloadCnt" href='javascript:void(0);'>61</a>
+                                                </div>
+                                            </td>
+                                            <td class="operat">
+                                                <a href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvsPMJcfwHgIZAnUyOJG6Kdp%2FBATd6cHlCPC9fmWrw2DGFeMg%2FMW5bxJ18UXNQG0l0%2BeY9wQyUGS1MKINfXu0If17b5mY%2FmsIpB5E%2FKF94iQVtRGRF3wJSTnwmOEEZ8vwAlK57xT%2B8LhM%2BfEqYWvBGm0igmLMld3nSvbU4a5%2BOkNaUlSU0HSLnl9m7MwOtW%2FIk6giyL6m%2BULAzL4VSPRLjJFlgv7q8C%2BP7FPVW3hwYPcqveGzrp%2B41EH7caBaJ8FVkg%3D%3D" target="_blank" class="downloadlink icon-notlogged" title="下载">
+                                                    <i></i>
+                                                    <b>下载</b>
+                                                </a>
+                                                <a class="icon-html" href="https://bar.cnki.net/bar/download/order?id=Pmp%2F5es3RB81cmauPwpbvsPMJcfwHgIZAnUyOJG6Kdp%2FBATd6cHlCPC9fmWrw2DGFeMg%2FMW5bxJ18UXNQG0l0%2FQQH%2BIMoDQb6TOWNiJG9YKL6pUY4deTV2VvozAOFIpRZPJZEQefXW1RVS3a1v8jK%2F1BfoaD1y1Qo7XRFd7QjHpuNlDuxMvlZu263io%2FYiDKaul1dsBYtTi0d7iCbJHlGYyKvnL9EfWLfjIBXlSHFI30Zp15E7sbEBGW29cQPU7UJ8HpDE5hTIhHw8ygXn%2Ftyw%3D%3D" target='_blank' title="HTML阅读">
+                                                    <i></i>
+                                                    HTML阅读
+                                                </a>
+                                                <a class="icon-collect" title="收藏" data-dbname="CJFQ" data-resource="JOURNAL" data-filename="XDXK202602024">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-quote" title="引用" href="javascript:void(0)">
+                                                    <i></i>
+                                                </a>
+                                                <a class="icon-airead" target="_blank" href="https://ai.cnki.net/study?cid=Pe2nFq1PBOM11SpCErZ-LwM1UHjV0uMR_icN4IXwgicgCQs5WPkMj7QqYVKPfE9_OGo9-xR84OM1dosXnLCjGyuvxLHoq_16S_0IlLn6ZVV3KAUBlVIsgcb0E8u_YkCK&amp;mimetype=XML" title="CNKI AI阅读">
+                                                    <i></i>
+                                                    <b>CNKI AI阅读</b>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 分页-->
+                <div class="pages">
+                    <div class="pagesnums">
+                        <a href="javascript:void(0);" title="键盘的“← →”可以实现快速翻页" class="cur" data-curpage="1">1</a>
+                    </div>
+                    <div class="pagesnums">
+                        <a href="javascript:void(0);" title="键盘的“← →”可以实现快速翻页" data-curpage="2">2</a>
+                    </div>
+                    <div class="pagesnums">
+                        <a href="javascript:void(0);" title="键盘的“← →”可以实现快速翻页" data-curpage="3">3</a>
+                    </div>
+                    <div class="pagesnums">
+                        <a href="javascript:void(0);" title="键盘的“← →”可以实现快速翻页" data-curpage="4">4</a>
+                    </div>
+                    <div class="pagesnums">
+                        <a href="javascript:void(0);" title="键盘的“← →”可以实现快速翻页" data-curpage="5">5</a>
+                    </div>
+                    <div class="pagesnums">
+                        <a href="javascript:void(0);" title="键盘的“← →”可以实现快速翻页" data-curpage="6">6</a>
+                    </div>
+                    <div class="pagesnums">
+                        <a href="javascript:void(0);" title="键盘的“← →”可以实现快速翻页" data-curpage="7">7</a>
+                    </div>
+                    <div class="pagesnums">
+                        <a href="javascript:void(0);" title="键盘的“← →”可以实现快速翻页" data-curpage="8">8</a>
+                    </div>
+                    <div class="pagesnums">
+                        <a href="javascript:void(0);" title="键盘的“← →”可以实现快速翻页" data-curpage="9">9</a>
+                    </div>
+                    <div class="clear"></div>
+                    <a class="pagesnums" href="javascript:void(0);" title="键盘的“← →”可以实现快速翻页" id="PageNext" data-curpage="2">下一页</a>
+                </div>
+            </div>
+        </html>
+    </div>
+    <input id="errorMsgHid" type="hidden" value="WD0FTY92">
+    <input id="briefRequest" type="hidden" value="{&quot;queryJson&quot;:&quot;{\&quot;resource\&quot;:\&quot;CROSSDB\&quot;,\&quot;classid\&quot;:\&quot;WD0FTY92\&quot;,\&quot;exScope\&quot;:\&quot;1\&quot;,\&quot;view\&quot;:null,\&quot;searchType\&quot;:2,\&quot;searchFrom\&quot;:1,\&quot;select\&quot;:\&quot;AU,DOI,TB,ENAU,AB,LINK,PM,KY,BH,DB,DONU,LY,FN,TI,WWW,PT,PY,SXX,MTTI,NPM,EL,VENDOR,ST,CDR,TAG,BKN,PAGEC,FTP,ENAF,DBR,WXBSM,ENLY,PTC,SFYQW,ISAI,DFR,LLDWDM,OPY,CNTI,JENTI,ENTI,BKC,CNST,PFR,IT,ENST,OA,ISA,BID,LM,CF,SYS_AF,SYS_AFC,SYS_AFN,SYS_AU,SYS_AUC,SYS_AUF,SYS_AUFC,SYS_AUTHORMETA,SYS_BRC,SYS_CAU,SYS_CLJ,SYS_CLS,SYS_CO,SYS_CONTENTS,SYS_CSCD,SYS_CSI,SYS_CTC,SYS_DTC,SYS_EI,SYS_ENAU,SYS_FN,SYS_FTP,SYS_FU,SYS_FUC,SYS_HX,SYS_JU,SYS_KY,SYS_LY,SYS_LYC,SYS_NPM,SYS_PY,SYS_QI,SYS_REFBH,SYS_SCI,SYS_ST,SYS_STI,SYS_TAG,SYS_TH,SYS_YE,SYS_专辑代码,SYS_英文关键词,SYS_英文论文关键词\&quot;,\&quot;aggr\&quot;:null,\&quot;rlang\&quot;:\&quot;CHINESE\&quot;,\&quot;pageNum\&quot;:null,\&quot;pageSize\&quot;:null,\&quot;sort\&quot;:null,\&quot;sortType\&quot;:null,\&quot;fx\&quot;:null,\&quot;expands\&quot;:{},\&quot;qnode\&quot;:{\&quot;qgroup\&quot;:[{\&quot;key\&quot;:\&quot;Subject\&quot;,\&quot;title\&quot;:\&quot;\&quot;,\&quot;logic\&quot;:\&quot;AND\&quot;,\&quot;items\&quot;:[{\&quot;logic\&quot;:\&quot;AND\&quot;,\&quot;operator\&quot;:\&quot;TOPRANK\&quot;,\&quot;field\&quot;:\&quot;SU\&quot;,\&quot;value\&quot;:\&quot;java\&quot;,\&quot;value2\&quot;:null,\&quot;title\&quot;:\&quot;主题\&quot;}],\&quot;childItems\&quot;:[]}]},\&quot;kuaKuCode\&quot;:\&quot;YSTT4HG0,LSTPFY1C,JUP3MUPD,MPMFIG1A,WQ0UVIAA,BLZOG7CK,PWFIRAGL,EMRPGLPA,NLBO1Z6R,NN3FJMUV\&quot;,\&quot;Products\&quot;:\&quot;CJFQ,CAPJ,CJTL,CDFD,CMFD,CPFD,IPFD,CPVD,CCND,SCSF,SCHF,SCSD,SNAD,CCJD,WBFD,CCVD,CJFN\&quot;}&quot;,&quot;classid&quot;:&quot;WD0FTY92&quot;,&quot;resLang&quot;:&quot;CHINESE&quot;,&quot;resource&quot;:&quot;CROSSDB&quot;,&quot;kuakuCode&quot;:&quot;YSTT4HG0,LSTPFY1C,JUP3MUPD,MPMFIG1A,WQ0UVIAA,BLZOG7CK,PWFIRAGL,EMRPGLPA,NLBO1Z6R,NN3FJMUV&quot;,&quot;pageNum&quot;:1,&quot;turnpage&quot;:&quot;8Kf6r96aVUubfe4hUZXU-w!!&quot;,&quot;pageSize&quot;:20,&quot;dstyle&quot;:&quot;listmode&quot;,&quot;sortField&quot;:&quot;PT&quot;,&quot;sentenceSearch&quot;:false,&quot;sortType&quot;:&quot;DESC&quot;,&quot;boolSearch&quot;:true,&quot;boolSortSearch&quot;:false,&quot;productStr&quot;:&quot;YSTT4HG0,LSTPFY1C,RMJLXHZ3,JQIRZIYA,JUP3MUPD,1UR4K4HZ,BPBAFJ5S,R79MZMCB,MPMFIG1A,WQ0UVIAA,NB3BWEHK,XVLO76FD,HR1YT1Z9,BLZOG7CK,PWFIRAGL,EMRPGLPA,J708GVCE,ML4DRIDX,NLBO1Z6R,NN3FJMUV,&quot;,&quot;productStrNumber&quot;:&quot;{\&quot;CJTL\&quot;:\&quot;0\&quot;,\&quot;CDFD\&quot;:\&quot;488\&quot;,\&quot;WBFD\&quot;:\&quot;453\&quot;,\&quot;CPVD\&quot;:\&quot;0\&quot;,\&quot;SCSF\&quot;:\&quot;2\&quot;,\&quot;CCJD\&quot;:\&quot;12\&quot;,\&quot;CAPJ\&quot;:\&quot;8\&quot;,\&quot;IPFD\&quot;:\&quot;112\&quot;,\&quot;SCSD\&quot;:\&quot;1\&quot;,\&quot;SCHF\&quot;:\&quot;3\&quot;,\&quot;CCND\&quot;:\&quot;446\&quot;,\&quot;CJFQ\&quot;:\&quot;28968\&quot;,\&quot;CJFN\&quot;:\&quot;922\&quot;,\&quot;CCVD\&quot;:\&quot;0\&quot;,\&quot;CPFD\&quot;:\&quot;709\&quot;,\&quot;CMFD\&quot;:\&quot;21826\&quot;,\&quot;SNAD\&quot;:\&quot;287\&quot;}&quot;,&quot;aside&quot;:&quot;主题：java&quot;,&quot;searchFrom&quot;:&quot;资源范围：总库&quot;,&quot;start&quot;:1,&quot;size&quot;:20,&quot;manageId&quot;:null}">
+    <input id="curPageHid" type="hidden" value="1">
+    <input id="totalCnt" type="hidden" value="54237">
+    <input id="isSortHid" type="hidden" value="false">
+    <input id="pathAnalysisHid" type="hidden" value="https://kns.cnki.net/kvisual8/">
+    <input id="hidGroupCount" type="hidden" value="{&quot;CJTL&quot;:&quot;0&quot;,&quot;CDFD&quot;:&quot;488&quot;,&quot;WBFD&quot;:&quot;453&quot;,&quot;CPVD&quot;:&quot;0&quot;,&quot;SCSF&quot;:&quot;2&quot;,&quot;CCJD&quot;:&quot;12&quot;,&quot;CAPJ&quot;:&quot;8&quot;,&quot;IPFD&quot;:&quot;112&quot;,&quot;SCSD&quot;:&quot;1&quot;,&quot;SCHF&quot;:&quot;3&quot;,&quot;CCND&quot;:&quot;446&quot;,&quot;CJFQ&quot;:&quot;28968&quot;,&quot;CJFN&quot;:&quot;922&quot;,&quot;CCVD&quot;:&quot;0&quot;,&quot;CPFD&quot;:&quot;709&quot;,&quot;CMFD&quot;:&quot;21826&quot;,&quot;SNAD&quot;:&quot;287&quot;}">
+    <input id="hidTurnPage" type="hidden" value="8Kf6r96aVUubfe4hUZXU-w!!">
+    <input type="hidden" id="freeLogoData" value="wyCsKVqrup8GuhCCpx1IunvcKwm6uapoFEBAl_zA7yI0I5OXOLzcpMya3WurteimE4EIzUaoAHhnOLez7IJyJhOZh_5D0nqcVrRDMGdycQ-dxQbnVhKFEkvtbnlqClarIhRT7Hm4SjkOLwlkhXfcls2qskSzEAmOpS2Z7MqFSZteXNAKOZDnAYWAewr0zE8ySp55Erhz8ldCdMpvfnl0AYyBTwxso6lfVgAauHwNpHVBsHvw4_pbF4RNo2GtaxF0u15IPX_9fV-Oy9uhJCmK8mUMnTZDtXb3gJH886gT0kQm9EYk9SLyjDYNXRfOJl_S,wyCsKVqrup_qyBHqDr7MuFHXisgztYfTUKvzp_VaS6D67bNEHeUDO6NWBPKu8ATqytUTVHKtsvSJ1y6l3Qt65LkI3Fgt45SCE-pD-HRF6Uj4JCDQaX1ah_7IpLnJ6fbtVDZiQmXRx9UCwfLsne836VgJpT0bjOBWw68SOeL_OJOgPt4ema0XdG2zBrfKwQ0lGJ09ts5bXRj5Z0910uV9tBpEw_BEe9t2OPYPShl0RhJntbVRRRIlzW4FO0dNVuOQOK2urrhmV1I=,wyCsKVqrup_jQ4AqaC4quAkFBMHq85yup3dmlrnvaGoliWyu2P_gBEh2YpuZLIid5bvAbxANYiMpirJnMPcyonF-K8EFaWzstgoPhyvPl6y6yb_G589U5CdG2wojYUXQVoYfmrmtgtoezM20RenSVA1UjuK40-98L9-AwCAR4If4LdPIBsuX2CiAYATXZhH2nJuF_ZwpmBRmoZDBcptTVhU2-pCXWmuqXqrKsi7Qz-zUF4ubU3VcFBKi2tDiR8Oq,wyCsKVqrup9OhqXH5w_qzL5Cp4D5a6UBokw_Yls0GtsFzZTZqQdiFV7ns_2k1XyNyUqvCf70KdebRdzwv7VsTvWwYRhSrwFyK3Sq-VSgxfsHHSCAFEByGwD7FqnM1Bug4dXjNZ_xrOJ5xjdr3vMDIDTHv1qug2KJjNdaL1LHknsu-z1NP3wGvcNMWjKA3tgjI8YCFnimke2MHOMr3f2pie55xOVwOzqe,wyCsKVqrup9plamIbExAG7sxZnhH8pHZ50l8-AEf0QoXxzs8dSSMZYPiGlhetD90wTgK9sXSnoZHr1NprOgLf5n7-oOZYj_PSuvZabSY3IQlVTzG-6LQEUP5G2in7HhVENm5KMJB1YSKvvl5BvrhKHCJxmgYyDnIn4d5-655gKTEPR-MQnL-Qy4OHaxEpAGDpYrhCFTVSgTpJYdgpOyhtQin_wXvCle5Xyf-XkDLp53ChXF7_a8qQ1l63e86NN_MBJrwlWNDycQ=,wyCsKVqrup-0yZkPAiJEI8rSS1SsOxSbrzsho5RyFrk_8EpwHYo7wvGYn8tx6-26b72wOoDUICnHbqjs9wLGbmhdhoTKhTn9OTk9WQOWt7HsoSGQSG5uHKeTRHf4J34orzGAYPZgjNs0s8MOYo3v3_LOPPqOhuiWjYK8h2JCnC289w7mYGkF_UohtX3ir2738Wzcmow4e5URAfQOTE1NQWcjXrbBG2CCig__UEg8cn_8tr8A1EhZmQ==,wyCsKVqrup9LFt-rbdxafGAGFO793Z2dZHpQd8kiOLRYD_xT7z_dOcQVzjnCJd7FfiGQFgF1ixjAQHmtTQ0IzlL3j1AOTO8bqO0yix7LKP_2AMjhlUG9LwxdXMA2y6pTWRE33ea-1xZFCL5O-j8fJCjsyqhyZOigfXag6JDR7EWjZO9PonBSpO647sdA_kTChccjw0VZFQg=,wyCsKVqrup8rVXpWY213Sbl5_sp8pquA7GQ9dRMH0X_rsSpifZNZyD5gdCAN2c7_D2iAt2XMBealkEnK3UXjSNPq1-Mv3d1OebHIeL1QX7HjNmmjNYCBfN7M3ODReFwThQ1nMdvwZAFqQ-0yFGstwmR7DJeE48dYjKX0mzIWEo38GuGRIPqoOwnxmNBCBqkrC0_ef0yOMr9TVtF3cipbBw==,wyCsKVqrup9i6JT6wl9GdzUE_sRO8TArZVrprG0i5cx_-UkgjFXH38tuauO3pub_e7VMuq8NEXcVAayVk8HLaAoUtst2ZqusyFrfjaaX2UpCgjiQCwBvZsY-NoHWcZZAIm9PzU0M0sc8TuvmwCWnDO1PEuTjosaKaZ3Y8tRjkpLYzbr_BV_Uv1WiJxw8a9vwYNCrURlso-2E_v7l2Nht4g==,wyCsKVqrup9xxj-nkYAZVeIVzF0sdPSOSvb0Kk44ZMXZN57nH1sA_sQl2fG9_-X545OlHmqNpzwSDvjO8T3zUHYR5ujKdBILS-3eXDbVAm7vCiODT8bxKp-3TK-Rljw4xcv3-Q7YVtHTKyI1r15oQO4g89WC_dZW3E4LJcALlSqESPTmNfKTaBBMuubAgRhDwizD7PZ2PoNbgwBHq_LI4iGw1BCyErsXRZC2vn5z-noJ3IEX8rqSPOQqY29yC5Dx,wyCsKVqrup9UXQLBOju94SgAtygDjzIdQaYXaFuVDDtIM0c4LNaTPYsvIfJ9g9t2EHNUd2F3wSAXrUKdzgzv9WXac7EeLCfRH2NumDFRGASO-FAW8lnFXQ-N867GeTp4-VR0qi7KGvYfDL9ZX73ISiEeoL1VJ6v8ZlcZShSkUlYHciqg93ESou_uaExck1LzHTGntnAMKhA=,wyCsKVqrup8GuhCCpx1IuhabgcrHsXBW8Gn0DbUVBV55WQs-XHdOldBning0j9UqIzHiJAZcarLAMLMFS1xR5EblF8n65oyTmcF2_qBYEhpMpmWcnaIR6cq9lXxapwi7cuYLf75WYVLx9hWL0nsLCbbPlu5c-YUSCEkpbHYmtnnTf_9Sw3lUVOit4FOS22caElhDUQawHh35IXtL42YNO0vbUwBQcbHb,wyCsKVqrup_KJOfq7zU3AW4i5Xwqv5hZIFtaJyd8aV_iXnMwtHIQQUSN1q8QIVE7k2p38gpv9VRVuZ2Ir3nbd-L5H8284daNQn5lzF63bkj7WarTmeRmR7RMdhLIf2Q-pLpvxK_RqVMPxgS1848BttSAXY4cR8f5LY89JE8eKKw9du1pg2Q-y12T6X7PXIItkFvzkkGf_qJeqZk76-VxpxYzc2fKVVg5,wyCsKVqrup_D3VRx9rPSFGxGVMxGEHdCCU3AzOYs8pzIjlMjN9EiTD3Zw1NMfS6Ejt3U5mQsatBSOE13mfyXlaeGQa4RWLyxLCzHPwMVwscW2uw9OqNUWgYxVxc5rokdC-2UfBcYtvkpYl54FUv0Yj8zASO3JrIGkUrJqXJmFoA2Qa89kLwJej5e5RuuuLOrkUyqYlw5TaIcS4vyrH_LMNEQx9I1_37WKaAYgSkolt4=,wyCsKVqrup9plamIbExAG7Uy6AYkrNB_-Y5IP8y6-x1BTyjqwJxwJ9lhwRbF3YsZnfOACFuX4dCDgP8OoSUatPm6QgXpAnAz1iLHnjhjE0Stc2EUUaxEhjE8y6HYAIVhfMX1VAni5zx28BWlBOchVby6TFO123-MZ1JudwD4tRXAxQL1l9x80BXRMsVhTPXJuj37BZf4EC5LUxmQ0X89tKmNBzmdYR4oPHj3iT4DMyo=,wyCsKVqrup9-d4nsMw5paCl4NG1VW0WNToLcSPvMaazeRxkJS_UdB4iiyCTG8fynQEpeKtoNVh3sDY3PvcROsOHQYcHEWiEfPEk4Ht5lUPfCdESAYIcvJGfORA9fqs4eKvzMxYMlsC6QneZ5vDCcS4quhBWgC7Lbtri8ldf0yFaq9xbz4uFKF7q1H-E7q-HYUkJdu7YgdkSBHeFIxU_J-w==,wyCsKVqrup_gzBvwkjniaGA9zv1myIAX1IvCpNRJsWfO-MzDX3Yo5dlfmZ1A6XnrgDUX1yGdpDOk0WyKp8J6Sh3Tq5_Rpd0dMjAxsXp4XjemkCCaPzXwvUm_W4d7nel3NISAqz5duFh-7wS7Ate7ciiJnRXLuwSmqUPTqsDjkp0MxwOcUhUVvF2-7CdBl6psnFsZkledKBa1vRvRQrVq-rhJUZYvEBN5,wyCsKVqrup_qyBHqDr7MuJ6xorIz5xAFWuxIjXG4hKb6uwsqucRgnmnSa117Rf5Nnf-w633USa9QXEjdY0SH20U5Kclhl5t36ez8b5y0rKsKAzH8mzL0sdaOXG7pce1V3Ds15xYWxjgupJGVB1hj0CAIaNhrpDcY6RbDtouJMK31FPSwdIBE4ULKy-0MgBTAJNOWfgRuRorTs8CmLXRqmQ==,wyCsKVqrup_y9cxdQ0gMXVbDM6bh0W3LI_g-ikDq3T18JMe5eW1IMcwoFuj0KneIAf2IfOKbPCEIYL1HlZr8FZmG8Lc5klm7vgsqyaRk0llLd9jPhgM9rS-JIMDJeophdypA_46h50D0NKbtQ5A1QBlMxiYOxcC4U7E0NiDmuPv6Xvq7VTurMCYsPPueBDdVrao9_1cqVfqAncAsZ_Koo67ke0sk9oPi,wyCsKVqrup9LFt-rbdxafP6IY-wcshPmkOyRf9iriOkc0lyxC8BsERWFWXdJU6aVdH4EuS7FfbF4qe3IO9bsiPmDo453CCBzl4lb1qmIJWxexCX_OwjYrCfggS8quBQyfw7BE2aIwpUATeVDBRR4nVkYBCldJNU2wD09HWUFxo4m0fi-UieVSzOaYdtOp7UjBJsvHnQm0CA6dzjxW-gGrkRp7KTKD-H5Oe6zxlVb63iTOoyusNbTZQ==">
+    <input type="hidden" id="isFreeLogoEnable" value="false">
+    <input type="hidden" id="hidDocprev2" value="https://kns.cnki.net/docpre/v2/api/inner/multi-statusex">
+    <input type="hidden" id="hidGetFolder" value="https://kns.cnki.net/restapi/aipower-doc-api/v1/session/muti/getsession">
+    <input type="hidden" id="hidAddFolder" value="https://kns.cnki.net/restapi/aipower-doc-api/v1/session/muti/add">
+    <input type="hidden" id="hidAddFile" value="https://kns.cnki.net/restapi/aipower-doc-api/v1/session/muti/addbysid">
+    <input type="hidden" id="hidCnkiStudy" value="https://ai.cnki.net/study">
+</div>
